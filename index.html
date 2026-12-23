@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terminal, IIM Sirmaur</title>
+<meta name="claude:search" content="Website of Terminal, the IT Club of IIM Sirmaur. Visitors read what the club does and wants to achieve, then submit a product, collaboration or start-up idea with their name, BMS ID and phone number. Near-black and bright green, with terminal characters that decode into pixel pictures as you scroll. A club landing page and idea submission form.">
+<meta name="description" content="Terminal is the new IT Club of IIM Sirmaur. Bring an idea and we'll build it together. Submissions close on Wednesday, 30 December.">
+<meta property="og:title" content="Terminal, the IT Club of IIM Sirmaur">
+<meta property="og:description" content="Bring an idea. We'll build it together. Submissions close on Wednesday, 30 December.">
+<meta name="theme-color" content="#050608">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='100' fill='%230B0D12'/%3E%3Cg id='g' fill='none' stroke='%23C6FF1A' stroke-width='22'%3E%3Cpath d='M60 60 100 100 60 140M112 142h44'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;800&display=swap">
+<style>
+:root{color-scheme:dark;--volt:#C6FF1A;--ink:#0B0D12;--night:#050608;--disc:#10131A;--paper:#F7F6F0;--soft:#B4B9C2;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--gut:max(5vw,18px);--snap:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--night);color:var(--paper);font:400 17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.mono{font-family:var(--mono);font-weight:800;letter-spacing:-.045em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(31px,4.8vw,58px)}
+p{margin:0}
+a{color:inherit}
+canvas{display:block}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding:clamp(72px,10vw,136px) var(--gut)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:2px solid var(--ink);border-radius:0;background:var(--volt);color:var(--ink);font:800 17px/1 var(--mono);letter-spacing:-.03em;text-decoration:none;cursor:pointer;box-shadow:6px 6px 0 var(--paper);transition:transform .12s var(--snap),box-shadow .12s var(--snap)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--paper)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--paper)}
+:focus-visible{outline:3px solid var(--volt);outline-offset:4px}
+.mark{display:block;width:100%;height:auto;overflow:visible}
+.mark .spin{transform-origin:100px 100px;transition:transform .32s var(--snap)}
+.mark .u{fill:var(--g,var(--volt));stroke:var(--g,var(--volt));transition:opacity .15s}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:10px var(--gut);background:var(--night);border-bottom:1px solid #1b1f28}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font:800 21px/1 var(--mono);letter-spacing:-.06em;text-decoration:none;min-height:44px}
+.brand svg{width:34px}
+.nav a.l{font-weight:500;font-size:16px;text-decoration:none;padding:10px 0}
+.nav a.l:hover{color:var(--volt)}
+.nav .btn{min-height:44px;padding:0 16px;font-size:15px;box-shadow:none;border-color:var(--volt)}
+.nav .btn:hover{transform:none;background:var(--paper);border-color:var(--paper)}
+@media(max-width:760px){.nav a.l{display:none}}
+</style>
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Terminal, back to top"><svg class="mark" data-mark="disc" viewBox="0 0 200 200" aria-hidden="true"></svg>terminal</a>
+  <a class="l" href="#work">How we work</a>
+  <a class="l" href="#goals">What we want</a>
+  <a class="btn" href="#submit">Submit your idea</a>
+</header>
+
+<style>
+.hero{position:relative;isolation:isolate;min-height:100svh;padding:110px var(--gut) 64px;display:grid;align-items:center;overflow:clip;background:radial-gradient(circle var(--dr,0px) at var(--dx,50%) var(--dy,50%),var(--disc) calc(100% - 1px),transparent 100%),var(--night)}
+.hero canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,6vw,96px);align-items:center}
+h1{font-size:clamp(39px,6vw,78px)}
+.hero p{max-width:34em;margin-top:26px;font-size:clamp(17px,1.5vw,20px);color:#DADDE2}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:20px 30px;margin-top:36px}
+.acts .t{font-weight:600;text-underline-offset:5px;text-decoration-thickness:2px;padding:12px 0}
+.acts .t:hover{color:var(--volt)}
+.hero .due{margin-top:30px;font-size:16px;color:var(--soft)}
+.logo{justify-self:center;width:min(100%,430px);text-align:center}
+.logo button{display:block;width:100%;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.logo .mark{transition:opacity .28s}
+.logo.boot .mark{opacity:0;transition:none}
+.word{margin-top:26px;height:1.2em;font-size:clamp(34px,4vw,50px);line-height:1.2;letter-spacing:-.05em;color:var(--volt);white-space:pre}
+.word i{font-style:normal;opacity:.36}
+@media(max-width:860px){.hero{padding-top:92px}.hero .wrap{grid-template-columns:minmax(0,1fr);gap:34px}.logo{order:-1;width:min(66vw,290px)}.word{margin-top:16px}}
+</style>
+<main id="top">
+<section class="hero" id="hero">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div data-quiet>
+      <h1>Bring an idea. We'll build it together.</h1>
+      <p>Terminal is the new IT Club of IIM Sirmaur. We take ideas from students and turn them into apps, websites and tools the campus can use.</p>
+      <div class="acts"><a class="btn" href="#submit">Submit your idea</a><a class="t" href="#work">See how we work</a></div>
+      <p class="due">Submissions close on Wednesday, 30 December. <span data-left></span></p>
+    </div>
+    <div class="logo" id="logo">
+      <button type="button" aria-label="Replay the logo animation"><svg class="mark" data-mark viewBox="0 0 200 200" aria-hidden="true"></svg></button>
+      <div class="word mono" id="word" aria-hidden="true">terminal</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.work{background:var(--night);border-top:1px solid #1b1f28;padding-bottom:0}
+.work .lead{max-width:38em;margin-top:20px;color:var(--soft);font-size:18px}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);margin-top:20px}
+.stage{position:sticky;top:76px;height:calc(100svh - 76px);display:grid;align-items:center}
+.stage canvas{width:100%;height:min(100%,620px)}
+.step{min-height:82svh;display:flex;flex-direction:column;justify-content:center}
+.step h3{font-size:clamp(44px,6.4vw,84px);color:var(--volt)}
+.step p{max-width:27em;margin-top:20px;font-size:clamp(18px,1.6vw,21px)}
+@media(max-width:860px){.flow{display:flex;flex-direction:column;gap:0;margin-top:28px}.stage{order:-1;top:64px;height:40svh;margin-inline:calc(var(--gut)*-1);background:var(--night);border-block:1px solid #1b1f28;z-index:2}.stage canvas{height:100%}.step{min-height:50svh;padding-block:36px}.step p{margin-top:14px}}
+</style>
+<section class="band work" id="work">
+  <div class="wrap">
+    <h2 data-decode>How an idea becomes real here</h2>
+    <p class="lead">Every project goes through the same four steps, and you're part of all of them.</p>
+    <div class="flow">
+      <div class="steps">
+        <article class="step"><h3>/spark</h3><p>It starts with a problem you keep running into. Bring it rough. We talk it through until there's something worth building.</p></article>
+        <article class="step"><h3>/code</h3><p>You join a small team and build a first version. You don't need to know how to code. You learn it here, on a real project.</p></article>
+        <article class="step"><h3>/debug</h3><p>We hand it to other students, watch what breaks and fix it. This is where most of the learning happens.</p></article>
+        <article class="step"><h3>/deploy</h3><p>It goes live, and people on campus start using it. Then we pick up the next idea.</p></article>
+      </div>
+      <div class="stage"><canvas id="stage" role="img" aria-label="Pixel picture for the current step"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.goals{background:var(--volt);color:var(--ink)}
+.goals :focus-visible{outline-color:var(--ink)}
+.ring{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,6vw,84px) clamp(24px,4vw,64px);align-items:center;margin-top:clamp(40px,6vw,80px)}
+.ring svg{grid-area:1/2/3/3;--g:var(--ink)}
+.ring h3{font-size:clamp(23px,2.2vw,30px);line-height:1.12}
+.ring p{margin-top:12px;font-size:17px;font-weight:500}
+.ring div:nth-of-type(3){grid-area:2/3}.ring div:nth-of-type(4){grid-area:2/1}
+@media(max-width:860px){.ring{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 24px}.ring svg{grid-area:1/1/2/3;width:min(74vw,320px);margin:auto}.ring div:nth-of-type(n){grid-area:auto}}
+@media(max-width:520px){.ring{grid-template-columns:minmax(0,1fr)}.ring svg{grid-area:auto}}
+</style>
+<section class="band goals" id="goals">
+  <div class="wrap">
+    <h2 data-decode>What we want to achieve</h2>
+    <div class="ring">
+      <svg class="mark" id="turn" data-mark viewBox="0 0 200 200" aria-hidden="true"></svg>
+      <div data-u="1"><h3>Tools the campus really uses</h3><p>Apps and websites students open every week, not projects that end up forgotten in a folder.</p></div>
+      <div data-u="2"><h3>Builders from every background</h3><p>Someone who joins without knowing how to code should leave having built something.</p></div>
+      <div data-u="3"><h3>Student bodies working together</h3><p>Every club and committee has a problem that software can solve. We want to solve it with them.</p></div>
+      <div data-u="0"><h3>A start-up that begins here</h3><p>When an idea is strong enough to go beyond campus, we want to help it get there.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.kinds{background:var(--paper);color:var(--ink)}
+.kinds :focus-visible{outline-color:var(--ink)}
+.kinds .lead{max-width:36em;margin-top:18px;font-size:18px;color:#2A2E37}
+.keys{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:30px;margin-top:clamp(36px,5vw,60px)}
+.key{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:290px;padding:26px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:400 17px/1.55 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:9px 9px 0 var(--ink);transition:transform .12s var(--snap),box-shadow .12s var(--snap),background .12s}
+.key:first-child{background:var(--volt)}
+.key:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--ink)}
+.key:active{transform:translate(9px,9px);box-shadow:0 0 0 var(--ink)}
+.key svg{width:76px;height:76px;margin-bottom:auto}
+.key b{font:800 clamp(24px,2.3vw,31px)/1.1 var(--mono);letter-spacing:-.045em;margin:26px 0 10px}
+.key u{margin-top:16px;font-weight:600;text-underline-offset:4px;text-decoration-thickness:2px}
+@media(max-width:860px){.keys{grid-template-columns:minmax(0,1fr);gap:26px}.key{min-height:0}}
+</style>
+<section class="band kinds" id="kinds">
+  <div class="wrap">
+    <h2 data-decode>Any kind of idea counts</h2>
+    <p class="lead">Pick the closest one to start your submission. You can write anything you like after that.</p>
+    <div class="keys" id="keys"></div>
+  </div>
+</section>
+
+<style>
+.submit{position:relative;isolation:isolate;overflow:clip;background:var(--night)}
+.submit>canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.submit .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(36px,7vw,110px);align-items:start}
+.side{position:sticky;top:110px}
+.side p{margin-top:18px;font-size:18px;color:#DADDE2;max-width:26em}
+.meter{display:flex;align-items:center;gap:26px;margin-top:40px}
+.meter svg{flex:none;width:clamp(120px,15vw,210px)}
+.meter .word{margin:0;font-size:clamp(26px,2.7vw,36px)}
+.meter small{display:block;margin-top:4px;font-size:16px;color:var(--soft)}
+.panel{background:var(--ink);border:2px solid var(--volt);box-shadow:10px 10px 0 var(--volt);padding:clamp(22px,3vw,40px)}
+.f{margin-bottom:24px}
+.f label{display:block;font-weight:600;margin-bottom:8px}
+.f input,.f textarea{display:block;width:100%;min-height:54px;padding:13px 15px;border:2px solid #5B616C;border-radius:0;background:var(--night);color:var(--paper);font:500 17px/1.5 var(--mono);letter-spacing:-.02em;caret-color:var(--volt)}
+.f textarea{min-height:168px;resize:vertical}
+.f input::placeholder,.f textarea::placeholder{color:#8B919C;opacity:1}
+.f input:hover,.f textarea:hover{border-color:#8B919C}
+.f input:focus,.f textarea:focus{outline:0;border-color:var(--volt);box-shadow:0 0 0 1px var(--volt)}
+.f small{display:block;margin-top:8px;font-size:15px;color:var(--soft)}
+.f .err{color:#FF9A7A;font-weight:500}
+.f .err:empty{display:none}
+.f [aria-invalid=true]{border-color:#FF7A52}
+.hp{position:absolute;left:-9999px}
+.panel .btn{width:100%;min-height:58px;font-size:19px;box-shadow:6px 6px 0 #5B616C}
+.panel .btn:hover{box-shadow:8px 8px 0 #5B616C}.panel .btn:active{box-shadow:none}
+.panel .btn[disabled]{cursor:progress;opacity:.75;transform:none}
+.note{margin-top:22px;font-size:15px;color:var(--soft)}
+#msg{margin-top:20px;padding:14px 16px;border:2px solid #FF7A52;font-weight:500}
+#msg:empty{display:none}
+.done h3{font-size:clamp(28px,3.4vw,42px);color:var(--volt)}
+.done p{margin:16px 0 28px;font-size:18px}
+@media(max-width:860px){.submit .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.meter{margin-top:28px}.meter svg{width:112px}}
+</style>
+<section class="band submit" id="submit">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="side" data-quiet>
+      <h2 data-decode>Submit your idea</h2>
+      <p>This is how you apply to Terminal. One rough line is enough, and the best idea gets selected.</p>
+      <div class="meter">
+        <svg class="mark" id="lights" data-mark="disc" viewBox="0 0 200 200" aria-hidden="true"></svg>
+        <div><div class="word mono" id="fword" aria-hidden="true">_</div><small id="count" aria-live="polite">0 of 4 filled in</small></div>
+      </div>
+    </div>
+    <div class="panel">
+      <form id="form" novalidate>
+        <div class="f"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name"><small class="err" id="e-name"></small></div>
+        <div class="f"><label for="f-id">BMS ID</label><input id="f-id" name="bmsid" placeholder="bms25001" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="e-id"><small class="err" id="e-id"></small></div>
+        <div class="f"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digits" maxlength="16" aria-describedby="e-phone"><small class="err" id="e-phone"></small></div>
+        <div class="f"><label for="f-idea">Your idea</label><textarea id="f-idea" name="idea" maxlength="3000" placeholder="What is it, and who would use it?" aria-describedby="h-idea e-idea"></textarea><small id="h-idea">A product, a collaboration with another student body, a start-up or anything else.</small><small class="err" id="e-idea"></small></div>
+        <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" id="send" type="submit">Submit your idea</button>
+        <div id="msg" role="alert"></div>
+        <p class="note">Your details go to the Terminal team so we can contact you about your idea.</p>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden><h3>Idea received</h3><p id="thanks"></p><button class="btn" id="again" type="button">Submit another idea</button></div>
+      <div class="done" id="closed" hidden><h3>Submissions are closed</h3><p>They closed on Wednesday, 30 December. Write to terminal@iimsirmaur.ac.in if you'd still like to talk to us.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{background:var(--volt);color:var(--ink);padding:44px var(--gut) 0;overflow:clip}
+footer .row{display:flex;flex-wrap:wrap;gap:10px 40px;justify-content:space-between;font-weight:600}
+footer a{text-underline-offset:4px}
+footer .big{font-size:19.4vw;line-height:.86;letter-spacing:-.07em;margin:4vw 0 -.06em -.05em;white-space:nowrap}
+</style>
+<footer>
+  <div class="row"><span>The IT Club of IIM Sirmaur</span><a href="mailto:terminal@iimsirmaur.ac.in">terminal@iimsirmaur.ac.in</a></div>
+  <div class="big mono" aria-hidden="true">terminal</div>
+</footer>
+
+<script>
+{
+/* ============ SETTINGS ============ */
+const ENDPOINT = "";                                   // paste the Google Apps Script web app link between the quotes
+const CLOSES = new Date("2026-12-30T23:59:59+05:30");  // form closes after this
+/* ================================== */
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const VOLT = "#C6FF1A", CHARS = "01<>_/\\|-+=*#$%&:;.~^[]{}";
+const rnd = n => Math.floor(Math.random() * n);
+
+/* ---- the logo: four >_ , each a quarter turn from the last (0 = bottom left, then clockwise) ---- */
+const units = [0, 1, 2, 3].map(i => `<g class="u" transform="translate(100 100) rotate(${90 * i}) translate(-33 33)"><path d="M-22.62-19.76 .26 0-22.62 19.76" fill="none" stroke-width="11.44" stroke-linecap="square"/><path d="M5.46 16.12h22.88v9.36H5.46z" stroke="none"/></g>`).join("");
+for (const s of $$("[data-mark]")) s.innerHTML = (s.dataset.mark ? '<circle cx="100" cy="100" r="100" fill="#10131A"/>' : "") + `<g class="spin">${units}</g>`;
+
+/* ---- text that decodes ---- */
+function decode(el, to, slow = 1.1) {
+  const from = el.dataset.now ?? el.textContent; el.dataset.now = to;
+  clearInterval(el._t);
+  if (calm || from === to) { el.textContent = to; return; }
+  let t = 0; const n = Math.max(from.length, to.length);
+  el._t = setInterval(() => {
+    t++; let busy = false; const out = document.createDocumentFragment();
+    for (let j = 0; j < n; j++) {
+      const a = from[j] ?? "", b = to[j] ?? "", start = j * .6, lock = 5 + j * slow;
+      let c, dim = false;
+      if (a === b) c = b;
+      else if (t < start) { c = a; busy = true; }
+      else if (t < lock) { busy = true; if (!b && t > 6) c = ""; else { c = CHARS[rnd(CHARS.length)]; dim = true; } }
+      else c = b;
+      if (!c) continue;
+      if (dim) { const i = document.createElement("i"); i.textContent = c; out.append(i); } else out.append(c);
+    }
+    el.replaceChildren(out);
+    if (!busy) { clearInterval(el._t); el.textContent = to; }
+  }, 42);
+}
+
+/* headings scramble once, the first time they come into view */
+if (!calm) {
+  const seen = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; seen.unobserve(e.target);
+    const h = e.target, text = h.textContent; h.setAttribute("aria-label", text);
+    let t = 0; const step = Math.max(1, text.length / 22);
+    const id = setInterval(() => {
+      const k = Math.floor(++t * step);
+      h.textContent = text.slice(0, k) + [...text.slice(k)].map(c => c === " " ? " " : CHARS[rnd(CHARS.length)]).join("");
+      if (k >= text.length) { clearInterval(id); h.textContent = text; }
+    }, 38);
+  }), { threshold: .6 });
+  $$("[data-decode]").forEach(h => seen.observe(h));
+}
+
+/* ---- the character field ---- */
+const LEV = [0, .09, .15, .22, .32, .44, .56, .7, .85, 1];
+class Field {
+  constructor(cv, cell) { this.cv = cv; this.cell0 = cell; this.g = cv.getContext("2d"); this.waves = []; this.px = this.py = -1e4; this.live = false; this.size(); }
+  size() {
+    const { cv } = this, w = cv.clientWidth, h = cv.clientHeight; if (!w || !h) return;
+    const d = Math.min(devicePixelRatio || 1, 2), c = this.cell = typeof this.cell0 === "function" ? this.cell0(w, h) : this.cell0;
+    this.w = w; this.h = h; cv.width = w * d; cv.height = h * d; this.d = d;
+    const C = this.C = Math.ceil(w / c), R = this.R = Math.ceil(h / c), n = this.n = C * R;
+    this.seed = Uint16Array.from({ length: n }, () => rnd(65536)); this.cur = new Uint8Array(n); this.tgt = new Uint8Array(n);
+    this.flip = new Float64Array(n); this.quiet = new Uint8Array(n); this.last = new Int32Array(n).fill(-1);
+    /* glyph sheet: a row per brightness, plus two solid blocks */
+    const s = this.s = Math.round(c * d), A = this.A = document.createElement("canvas"); A.width = s * (CHARS.length + 2); A.height = s * LEV.length;
+    const g = A.getContext("2d"); g.fillStyle = VOLT; g.font = `500 ${s * .86}px "JetBrains Mono",monospace`; g.textAlign = "center"; g.textBaseline = "middle";
+    LEV.forEach((a, y) => { g.globalAlpha = a; [...CHARS].forEach((ch, x) => g.fillText(ch, (x + .5) * s, (y + .54) * s)); });
+    g.globalAlpha = 1; g.fillRect(CHARS.length * s, 0, s, s); g.globalAlpha = .4; g.fillRect((CHARS.length + 1) * s, 0, s, s);
+    this.onsize?.();
+  }
+  hush(els) { const b = this.cv.getBoundingClientRect(), c = this.cell; this.quiet.fill(0);
+    for (const e of els) { const r = e.getBoundingClientRect(), x0 = (r.left - b.left) / c - 1, x1 = (r.right - b.left) / c, y0 = (r.top - b.top) / c - 1, y1 = (r.bottom - b.top) / c;
+      for (let i = 0; i < this.n; i++) { const x = i % this.C, y = i / this.C | 0; if (x > x0 && x < x1 && y > y0 && y < y1) this.quiet[i] = 1; } } }
+  /* change the picture; cells flip in a clockwise sweep around (cx,cy) */
+  show(m, cx, cy, ms = 750) { const t = performance.now();
+    for (let i = 0; i < this.n; i++) { const v = m ? m[i] : 0; this.tgt[i] = v; if (v === this.cur[i]) continue;
+      const a = (Math.atan2(i % this.C - cx, cy - (i / this.C | 0)) / (2 * Math.PI) + 1) % 1; this.flip[i] = ms ? t + a * ms + Math.random() * 220 : 0; if (!ms) this.cur[i] = v; } }
+  wave(x, y) { this.waves.push({ x, y, t: performance.now() }); if (this.waves.length > 4) this.waves.shift(); }
+  draw(t) {
+    const { g, C, n, cell: c, s, A, cur, tgt, flip, seed, quiet, last } = this, tick = t / 55 | 0, B = CHARS.length;
+    this.waves = this.waves.filter(w => t - w.t < 1500);
+    for (let i = 0; i < n; i++) {
+      const x = i % C, y = i / C | 0, sd = seed[i];
+      if (cur[i] !== tgt[i] && t >= flip[i]) cur[i] = tgt[i];
+      const v = cur[i]; let key;
+      if (v === 1) key = B; else if (v === 2) key = B + 1;
+      else {
+        const per = 3 + sd % 13; let l = quiet[i] ? 0 : sd % 5 ? 1 : 2.4, rate = per;
+        if (v === 3) { l = 5 + (sd + tick) % 5; rate = 2; } else if (tgt[i]) { l = 6; rate = 2; }
+        else { const X = (x + .5) * c, Y = (y + .5) * c, q = quiet[i] ? .3 : 1;
+          const d = Math.hypot(X - this.px, Y - this.py); if (d < 150) { l += (1 - d / 150) * 6.5 * q; if (d < 90) rate = 3; }
+          for (const w of this.waves) { const a = t - w.t, e = Math.abs(Math.hypot(X - w.x, Y - w.y) - a * .75); if (e < 46) l += (1 - e / 46) * 7 * (1 - a / 1500) * q; } }
+        l = Math.min(9, Math.round(l)); const k = (tick + sd) / rate | 0;
+        key = l ? l * 100 + ((sd * 31 + k * 7919) >>> 0) % B : 99;
+      }
+      if (key === last[i]) continue; last[i] = key;
+      const X = x * s, Y = y * s; g.clearRect(X, Y, s, s);
+      if (key !== 99) g.drawImage(A, (key < 100 ? key : key % 100) * s, (key < 100 ? 0 : key / 100 | 0) * s, s, s, X, Y, s, s);
+    }
+  }
+}
+const fields = [];
+function field(cv, cell, touch) {
+  const f = new Field(cv, cell); fields.push(f);
+  new IntersectionObserver(e => { f.live = e[0].isIntersecting; }).observe(cv);
+  let rw = f.w, rh = f.h; new ResizeObserver(() => { if (cv.clientWidth !== rw || Math.abs(cv.clientHeight - rh) > 90) { rw = cv.clientWidth; rh = cv.clientHeight; f.size(); if (calm) f.draw(1); } }).observe(cv);
+  const at = e => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  touch.addEventListener("pointermove", e => { [f.px, f.py] = at(e); }, { passive: true });
+  touch.addEventListener("pointerleave", () => { f.px = f.py = -1e4; });
+  touch.addEventListener("pointerdown", e => { if (!calm) f.wave(...at(e)); }, { passive: true });
+  return f;
+}
+let lastT = 0;
+const loop = t => { requestAnimationFrame(loop); if (t - lastT < 32) return; lastT = t; for (const f of fields) if (f.live && f.n) f.draw(performance.now()); };
+
+/* ---- hero: characters decode into the logo, then the clean mark takes over ---- */
+const hero = $("#hero"), logo = $("#logo"), hf = field($("canvas", hero), 18, hero);
+let hm, hx, hy, playing;
+hf.onsize = () => {
+  const b = hf.cv.getBoundingClientRect(), r = $("button", logo).getBoundingClientRect(), c = hf.cell;
+  const x = r.left - b.left + r.width / 2, y = r.top - b.top + r.width / 2;
+  hero.style.setProperty("--dx", x + "px"); hero.style.setProperty("--dy", y + "px"); hero.style.setProperty("--dr", r.width / 2 + "px");
+  hx = x / c; hy = y / c;
+  const o = document.createElement("canvas"); o.width = hf.C; o.height = hf.R; const g = o.getContext("2d", { willReadFrequently: true });
+  g.translate(hx, hy); g.scale(r.width / 200 / c, r.width / 200 / c); g.lineWidth = 11.44; g.lineCap = "square";
+  for (let i = 0; i < 4; i++) { g.save(); g.rotate(i * Math.PI / 2); g.translate(-33, 33); g.beginPath(); g.moveTo(-22.62, -19.76); g.lineTo(.26, 0); g.lineTo(-22.62, 19.76); g.stroke(); g.fillRect(5.46, 16.12, 22.88, 9.36); g.restore(); }
+  const p = g.getImageData(0, 0, hf.C, hf.R).data; hm = Uint8Array.from({ length: hf.n }, (_, i) => p[i * 4 + 3] > 120 ? 1 : 0);
+  hf.hush($$("[data-quiet]", hero));
+};
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const WORDS = ["/spark", "/code", "/debug", "/deploy", "terminal"];
+async function play(first) {
+  if (playing) return; playing = true;
+  const spin = $(".spin", logo), us = $$(".u", logo), word = $("#word");
+  if (!first) { hf.show(hm, hx, hy, 0); logo.classList.add("boot"); await wait(90); hf.show(null, hx, hy); await wait(1100); } else await wait(250);
+  hf.show(hm, hx, hy, 900); await wait(1450);
+  logo.classList.remove("boot"); await wait(120); hf.show(null, hx, hy, 0);
+  for (let k = 0; k < 8; k++) { us.forEach((u, i) => u.style.opacity = i === (k + 1) % 4 ? 1 : .3); await wait(125); }
+  us.forEach(u => u.style.opacity = ""); play.r = (play.r || 0) + 90; spin.style.transform = `rotate(${play.r}deg)`; await wait(350);
+  for (const w of WORDS) { decode(word, w, w === "terminal" ? 3 : 1.1); await wait(1050); }
+  playing = false;
+}
+$("button", logo).addEventListener("click", () => { if (!calm) play(); });
+
+/* ---- pixel pictures. # solid, + dim, * flickering; left half is mirrored ---- */
+const mirror = a => a.map(r => r + [...r].reverse().join(""));
+const bulb = mirror(["...........*", "..*........*", "...*........", "....*...####", "......######", ".....#######", "....########", "....########", "**..########", "**..######..", "....######.#", ".....#####.#", ".....#####.#", "......####.#", ".......###.#", ".......+++++", "............", ".......+++++", "........++++", "..........++"]);
+const bug = mirror(["......#.....", ".......#....", "........####", ".......#####", ".......##.##", "........####", ".*..........", "..*..######.", "...*#######.", "....#######.", "....##++###.", "****##++###.", "....#######.", "....#######.", "...*##++###.", "..*.##++###.", ".*...######.", "......#####.", "........###."]);
+const rocket = mirror(["...........#", "..........##", ".........###", "........####", "........####", ".......#####", ".......###..", ".......##...", ".......##...", ".......###..", ".......#####", ".......#####", "......+#####", ".....++#####", "....+++#####", "....+++#####", "....++.#####", "....+...++++", ".........***", ".........***", "..........**", "...........*"]);
+const code = Array.from({ length: 17 }, (_, y) => { const r = Array(26).fill("."), d = Math.abs(y - 6);
+  if (y < 13) for (let k = 0; k < 3; k++) { r[d + k] = "#"; r[25 - d - k] = "#"; r[15 - Math.round(y * 5 / 12) + k - 1] = "+"; }
+  if (y > 14) for (let k = 10; k < 16; k++) r[k] = "*"; return r.join(""); });
+const PICS = [bulb, code, bug, rocket], NAMES = ["light bulb", "code brackets", "bug", "rocket"];
+const steps = $$(".step"), sc = $("#stage"), sf = field(sc, (w, h) => Math.max(9, Math.floor(Math.min(w, h) / 27)), sc);
+let step = -1;
+function picture(i, ms) {
+  const p = PICS[i], w = p[0].length, x0 = Math.round((sf.C - w) / 2), y0 = Math.round((sf.R - p.length) / 2), m = new Uint8Array(sf.n);
+  p.forEach((r, y) => [...r].forEach((c, x) => { if (c !== "." && y0 + y >= 0 && y0 + y < sf.R && x0 + x >= 0 && x0 + x < sf.C) m[(y0 + y) * sf.C + x0 + x] = " #+*".indexOf(c); }));
+  sf.show(m, sf.C / 2, sf.R / 2, ms); sc.setAttribute("aria-label", "Pixel picture of a " + NAMES[i]);
+}
+sf.onsize = () => { if (step >= 0) picture(step, 0); };
+
+/* ---- scroll: choose the step, and turn the mark in quarter steps ---- */
+const turn = $("#turn"); let queued = false;
+function scrolled() {
+  queued = false; const mid = innerHeight * (innerWidth > 860 ? .5 : .7); let best = 0, bd = 1e9;
+  steps.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
+  if (best !== step) { step = best; if (sf.n) { picture(step, calm ? 0 : 600); if (calm) sf.draw(1); } }
+  if (!calm) $(".spin", turn).style.transform = `rotate(${Math.floor((innerHeight - turn.getBoundingClientRect().top) / 240) * 90}deg)`;
+}
+addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(scrolled); } }, { passive: true });
+for (const d of $$(".ring [data-u]")) {
+  const lit = on => $$(".u", turn).forEach((u, i) => { u.style.opacity = !on || i === +d.dataset.u ? "" : .2; });
+  d.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { $(".spin", turn).style.transform = "rotate(0deg)"; lit(true); } }); d.addEventListener("pointerleave", () => lit(false));
+}
+
+/* ---- kinds of idea ---- */
+const icon = p => `<svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">${p.map((r, y) => [...r].map((c, x) => c === "#" ? `<path d="M${x} ${y}h1.02v1.02h-1.02z"/>` : "").join("")).join("")}</svg>`;
+const KINDS = [
+  ["A product", "An app, a website or a tool you wish existed, for campus or for anywhere else.", "Product: ", ["##########", "#........#", "##########", "#........#", "#.#......#", "#..#.....#", "#.#..###.#", "#........#", "##########", ".........."]],
+  ["A collaboration", "Something your club or committee needs, built together with us.", "Collaboration: ", ["######....", "#....#....", "#....#....", "#..######.", "#..#.#..#.", "####.#..#.", "...#....#.", "...######.", "..........", ".........."]],
+  ["A start-up", "A business you'd like to test, build and take beyond campus.", "Start-up: ", ["........##", "........##", "........##", "....##..##", "....##..##", "....##..##", "##..##..##", "##..##..##", "##..##..##", "##..##..##"]]];
+$("#keys").innerHTML = KINDS.map(k => `<button class="key" type="button">${icon(k[3])}<b>${k[0]}</b>${k[1]}<u>Start with this</u></button>`).join("");
+$$(".key").forEach((b, i) => b.addEventListener("click", () => {
+  const a = $("#f-idea"), start = KINDS[i][2], old = KINDS.find(k => a.value.startsWith(k[2]));
+  a.value = start + (old ? a.value.slice(old[2].length) : a.value); a.dispatchEvent(new Event("input", { bubbles: true }));
+  setTimeout(() => { $("#submit").scrollIntoView(); const n = $("#f-name"); (n.value ? a : n).focus({ preventScroll: true }); }, 130);
+}));
+
+/* ---- form: each finished field lights one >_ ---- */
+const form = $("#form"), send = $("#send"), msg = $("#msg"), lights = $$("#lights .u"), ORDER = [1, 2, 3, 0];
+const bare = v => KINDS.reduce((s, k) => s.startsWith(k[2]) ? s.slice(k[2].length) : s, v).trim();
+const phone = v => v.replace(/[\s\-().]/g, "").replace(/^(\+?91|0)(?=\d{10}$)/, "");
+const CHECK = {
+  "f-name": v => v.trim().length > 1 ? "" : "Enter your full name.",
+  "f-id": v => /^bms\d{5}$/i.test(v.replace(/\s/g, "")) ? "" : "Enter your ID as bms and five digits, like bms25001.",
+  "f-phone": v => /^[6-9]\d{9}$/.test(phone(v)) ? "" : "Enter a 10-digit mobile number.",
+  "f-idea": v => bare(v).length > 9 ? "" : "Tell us a little about your idea. One rough line is enough."
+};
+const ids = Object.keys(CHECK), bad = id => CHECK[id]($("#" + id).value);
+const fault = (id, t) => { $("#e-" + id.slice(2)).textContent = t; $("#" + id).setAttribute("aria-invalid", !!t); };
+let had = 0, turns = 0;
+function meter() {
+  const ok = ids.map(id => !bad(id)), n = ok.filter(Boolean).length;
+  ORDER.forEach((u, i) => lights[u].style.opacity = ok[i] ? 1 : .16);
+  $("#count").textContent = `${n} of 4 filled in`;
+  decode($("#fword"), n ? WORDS[n - 1] : "_");
+  if (n === 4 && had < 4) { $("#lights .spin").style.transform = `rotate(${++turns * 90}deg)`; burst(); }
+  had = n;
+}
+form.addEventListener("input", e => { const id = e.target.id; if (!CHECK[id]) return; if ($("#" + id).getAttribute("aria-invalid") === "true") fault(id, bad(id)); meter(); });
+form.addEventListener("focusout", e => { const id = e.target.id; if (CHECK[id] && e.target.value.trim()) fault(id, bad(id)); });
+
+const sub = $("#submit"), ff = field($("canvas", sub), 18, sub);
+ff.onsize = () => ff.hush([$(".side", sub), $(".panel", sub)]);
+function burst() { if (calm) return; const b = ff.cv.getBoundingClientRect(), r = $("#lights").getBoundingClientRect(); ff.wave(r.left - b.left + r.width / 2, r.top - b.top + r.height / 2); }
+
+form.addEventListener("submit", async e => {
+  e.preventDefault(); msg.textContent = "";
+  const wrong = ids.filter(id => { const t = bad(id); fault(id, t); return t; });
+  if (wrong.length) { $("#" + wrong[0]).focus(); return; }
+  if (!ENDPOINT) { msg.textContent = "This is a preview, so the form isn't connected yet. Nothing was sent."; return; }
+  const data = { name: $("#f-name").value.trim(), bmsid: $("#f-id").value.replace(/\s/g, "").toLowerCase(), phone: phone($("#f-phone").value), idea: $("#f-idea").value.trim(), website: $("#f-web").value };
+  send.disabled = true; send.textContent = "Submitting"; let k = 0;
+  const relay = calm ? 0 : setInterval(() => { k++; lights.forEach((u, i) => u.style.opacity = i === k % 4 ? 1 : .25); }, 125);
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
+  try {
+    const r = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data), signal: stop.signal });   // plain text body, so no preflight
+    const j = await r.json(); if (!j.ok) throw new Error(j.error || "");
+    $("#thanks").textContent = `Thanks, ${data.name}. If your idea is selected, we'll contact you on ${data.phone}.`;
+    form.reset(); form.hidden = true; $("#done").hidden = false; $("#done").focus({ preventScroll: true }); $("#done").scrollIntoView({ block: "center" });
+  } catch (err) {
+    msg.textContent = err.message === "closed" ? "Submissions have closed, so this wasn't saved." : "Your idea wasn't submitted. Check your internet and try again. What you typed is still here.";
+  } finally {
+    clearTimeout(timer); clearInterval(relay); send.disabled = false; send.textContent = "Submit your idea";
+    if (form.hidden) { lights.forEach(u => u.style.opacity = 1); $("#lights .spin").style.transform = `rotate(${++turns * 90}deg)`; $("#count").textContent = "Submitted"; decode($("#fword"), "terminal", 3); burst(); had = 0; } else meter();
+  }
+});
+$("#again").addEventListener("click", () => { $("#done").hidden = true; form.hidden = false; ids.forEach(id => fault(id, "")); meter(); $("#f-name").focus(); });
+
+/* ---- closing date ---- */
+const day = d => Math.floor((d.getTime() + 19800000) / 864e5), left = day(CLOSES) - day(new Date());   // days in India time
+if (Date.now() > CLOSES) { form.hidden = true; $("#closed").hidden = false; $(".meter").hidden = true; }
+else $("[data-left]").textContent = left > 1 ? `${left} days left.` : left === 1 ? "1 day left." : "Today is the last day.";
+
+/* ---- start ---- */
+if (!calm) logo.classList.add("boot");
+const start = () => { fields.forEach(f => f.size()); meter(); scrolled(); if (calm) fields.forEach(f => f.n && f.draw(1)); else { requestAnimationFrame(loop); play(true); } };
+Promise.race([document.fonts?.ready ?? 0, wait(1200)]).then(start, start);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
