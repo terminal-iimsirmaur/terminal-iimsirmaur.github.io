@@ -141,6 +141,36 @@ h1{font-size:clamp(39px,6vw,78px)}
 </section>
 
 <style>
+.team{background:var(--night)}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px);margin-top:clamp(36px,5vw,60px)}
+.who button{display:block;width:100%;padding:0;border:2px solid var(--volt);border-radius:0;background:var(--night);cursor:pointer;box-shadow:9px 9px 0 var(--paper);transition:transform .12s var(--snap),box-shadow .12s var(--snap)}
+.who button:hover{transform:translate(-3px,-3px);box-shadow:12px 12px 0 var(--paper)}
+.who button:active{transform:translate(9px,9px);box-shadow:0 0 0 var(--paper)}
+.who canvas{width:100%;aspect-ratio:1}
+.who h3{margin-top:34px;font-size:var(--h3);line-height:1.1}
+.who .sub{margin-top:8px}
+.who.you{display:block;color:inherit;text-decoration:none}
+.you svg{display:block;width:100%;aspect-ratio:1;border:2px dashed var(--volt);fill:none;stroke:var(--volt);stroke-width:2;stroke-dasharray:6 5;transition:background .12s}
+.you:hover svg{background:var(--disc)}
+.you .sub{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.you rect.c{fill:var(--volt);stroke:none;animation:cur 1.1s steps(2,jump-none) infinite}
+@keyframes cur{to{opacity:0}}
+@media(max-width:860px){.pair{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:52px;padding-right:9px}}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band team" id="team">
+  <div class="wrap">
+    <h2 data-decode>Who runs Terminal</h2>
+    <p class="sub">The two faces behind the club. The next one could be yours.</p>
+    <div class="pair">
+      <div class="who"><button type="button" data-who="utsav" aria-label="Replay Utsav's animation"><canvas aria-hidden="true"></canvas></button><h3>Utsav Kumar Nirala</h3><p class="sub">Convener</p></div>
+      <div class="who"><button type="button" data-who="mehar" aria-label="Replay Mehar's animation"><canvas aria-hidden="true"></canvas></button><h3>Mehar Ravi Arora</h3><p class="sub">Treasurer</p></div>
+      <a class="who you" href="#submit"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M46 34h108v94H46zM46 53h108M6 204V186L44 148H156L194 186V204M70 128l30 40 30-40"/><rect class="c" x="68" y="71" width="14" height="32"/></svg><h3>You?</h3><p class="sub">Submit your idea</p></a>
+    </div>
+  </div>
+</section>
+
+<style>
 .kinds{background:var(--paper);color:var(--ink)}
 .kinds :focus-visible{outline-color:var(--ink)}
 .keys{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:30px;margin-top:clamp(36px,5vw,60px)}
@@ -423,6 +453,58 @@ $$(".key").forEach((b, i) => b.addEventListener("click", () => {
   a.value = start + (old ? a.value.slice(old[2].length) : a.value); a.dispatchEvent(new Event("input", { bubbles: true }));
   setTimeout(() => { $("#submit").scrollIntoView(); const n = $("#f-name"); (n.value ? a : n).focus({ preventScroll: true }); }, 130);
 }));
+
+/* ---- the team: terminal windows for heads, drawn on a 200-unit grid ---- */
+const INK = "#0B0D12", NIGHT = "#050608", PAPER = "#F7F6F0", RAIN = "01<>/\\|=+*#$%&{}[]:;~^";
+const hash = (a, b, c) => { let h = a * 374761393 + b * 668265263 + c * 1274126177 | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return (h ^ h >>> 16) >>> 0; };
+const poly = (g, p, fill, line, w) => { g.beginPath(); for (let i = 0; i < p.length; i += 2) g.lineTo(p[i], p[i + 1]); if (fill) { g.closePath(); g.fillStyle = fill; g.fill(); } if (line) { g.strokeStyle = line; g.lineWidth = w; g.stroke(); } };
+const box = (g, x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+const both = (g, f) => { f(); g.save(); g.translate(200, 0); g.scale(-1, 1); f(); g.restore(); };
+const dollar = (g, x, y, w, h, s) => { const l = x - w / 2, t = y - h / 2, m = (h - 3 * s) / 2; for (const r of [[l, t, w, s], [l, t, s, s * 2 + m], [l, t + s + m, w, s], [l + w - s, t + s + m, s, s * 2 + m], [l, t + h - s, w, s], [x - s / 2, t - s * .95, s, s], [x - s / 2, t + h - s * .05, s, s]]) box(g, ...r, VOLT); };
+const SIGN = {
+  ">": (g, x, y) => poly(g, [x - 7.5, y - 15.5, x + 8, y, x - 7.5, y + 15.5], 0, VOLT, 10), "<": (g, x, y) => poly(g, [x + 7.5, y - 15.5, x - 8, y, x + 7.5, y + 15.5], 0, VOLT, 10),
+  "|": (g, x, y) => box(g, x - 7, y - 16, 14, 32, VOLT), "/": (g, x, y) => poly(g, [x + 3, y - 16, x + 12, y - 16, x - 3, y + 16, x - 12, y + 16], VOLT),
+  "=": (g, x, y) => { box(g, x - 11, y - 10, 22, 7.5, VOLT); box(g, x - 11, y + 3, 22, 7.5, VOLT); }, "+": (g, x, y) => { box(g, x - 12, y - 4, 24, 8, VOLT); box(g, x - 4, y - 12, 8, 24, VOLT); },
+  "#": (g, x, y) => { for (const q of [-8, 2.4]) { box(g, x - 13, y + q, 26, 5.6, VOLT); box(g, x + q + .2, y - 14, 5.6, 28, VOLT); } }, ":": (g, x, y) => { box(g, x - 5, y - 13, 10, 10, VOLT); box(g, x - 5, y + 4, 10, 10, VOLT); },
+  "$": (g, x, y) => dollar(g, x, y, 20, 27, 5.6) };
+const WHO = {
+  utsav: { seed: 5, bg: VOLT, fg: INK, low: .24, eyes: [">/#<+>", "|=:/#+<|"], edge: INK, dots: VOLT, clothes(g) {
+    poly(g, [6, 204, 6, 184, 40, 146, 160, 146, 194, 184, 194, 204], INK); poly(g, [66, 126, 134, 126, 134, 138, 100, 200, 66, 138], PAPER);
+    both(g, () => { const p = [52, 142, 66, 124, 69, 139, 98.5, 193, 98.5, 206, 91, 206, 58, 169, 70, 160]; poly(g, [...p, 52, 142], "#1C2130", VOLT, 2.6); poly(g, [83, 141.5, 92.5, 150, 83, 158.5], 0, INK, 7.5); });
+    box(g, 96.2, 146, 7.6, 8, INK); box(g, 98, 167, 4, 4, INK); box(g, 98, 178, 4, 4, INK);
+  }, pin(g, t) { const q = 1 - (1 - Math.min(1, Math.max(0, (t - 1.8) / .45))) ** 3; g.save(); g.translate(153.5, 171); g.scale(.135, .135); g.rotate(q * Math.PI / 2); g.lineCap = "square";
+    for (let i = 0; i < 4; i++) { g.save(); g.rotate(i * Math.PI / 2); g.translate(-33, 33); poly(g, [-22.62, -19.76, .26, 0, -22.62, 19.76], 0, VOLT, 11.44); box(g, 5.46, 16.12, 22.88, 9.36, VOLT); g.restore(); } g.restore(); } },
+  mehar: { seed: 9, bg: NIGHT, fg: VOLT, low: .13, eyes: ["$$$$$$", "$$$$$$$$"], edge: VOLT, dots: INK, clothes(g) {
+    poly(g, [6, 204, 6, 186, 44, 148, 156, 148, 194, 186, 194, 204], VOLT); poly(g, [70, 126, 130, 126, 130, 140, 100, 196, 70, 140], PAPER); poly(g, [91, 136, 109, 136, 105, 149, 110, 180, 100, 197, 90, 180, 95, 149], INK);
+    both(g, () => { poly(g, [56, 148, 72, 124, 72, 142, 100, 193, 100, 204, 93, 204, 64, 168, 75, 160], INK); poly(g, [60.5, 147.5, 69, 135, 69, 143, 97.5, 195, 97.5, 204, 95, 204, 69, 168.5, 80, 160.5], "#87B012"); });
+  }, pin(g, t) { const lit = [1.75, 2.25].reduce((a, b) => a + (t > b && t < b + .5 ? Math.sin(Math.PI * (t - b) / .5) ** 2 : 0), 0); g.fillStyle = INK; g.beginPath(); g.arc(149, 170, 11.5 + 2.2 * lit, 0, 7); g.fill(); dollar(g, 149, 170, 8, 10, 2); } } };
+class Face {
+  constructor(btn, late) { this.b = btn; this.cv = $("canvas", btn); this.g = this.cv.getContext("2d"); this.id = btn.dataset.who; this.w = WHO[this.id]; this.t0 = performance.now() + late; this.live = false; this.size();
+    new IntersectionObserver(e => { if (e[0].isIntersecting && !this.live) this.t0 = performance.now() + late; this.live = e[0].isIntersecting; }, { threshold: .3 }).observe(this.cv);
+    new ResizeObserver(() => { if (this.cv.clientWidth !== this.px) this.size(); }).observe(this.cv);
+    if (!calm) btn.addEventListener("click", () => { this.t0 = performance.now(); }); }
+  size() { const w = this.px = this.cv.clientWidth; if (!w) return; const n = this.cv.width = this.cv.height = Math.round(w * Math.min(devicePixelRatio || 1, 2)), k = this.k = n / 200, m = this.w;
+    const L = this.L = document.createElement("canvas"); L.width = L.height = n; const g = L.getContext("2d"); g.scale(k, k); m.clothes(g);
+    box(g, 54, 42, 108, 94, PAPER); box(g, 46, 34, 108, 94, m.edge); box(g, 51, 53, 98, 70, NIGHT); for (let i = 0; i < 3; i++) box(g, 54 + i * 9.5, 40.5, 6, 6, m.dots);
+    g.fillStyle = m.dots; g.font = `800 11.5px "JetBrains Mono",monospace`; g.textAlign = "right"; g.fillText(this.id, 147, 47.4); box(g, 89.5, 107, 21, 8.5, VOLT);
+    const s = this.s = Math.ceil(10 * k), A = this.A = document.createElement("canvas"); A.width = s * RAIN.length; A.height = s; const a = A.getContext("2d"); a.fillStyle = m.fg; a.font = `800 ${8.6 * k}px "JetBrains Mono",monospace`; a.textAlign = "center"; a.textBaseline = "middle"; [...RAIN].forEach((c, i) => a.fillText(c, (i + .5) * s, s * .53));
+    this.draw(calm ? 2.6 : 0, calm ? 2.6 : performance.now() / 1000); }
+  eye(seq, x, t, d) { const g = this.g, n = seq.length - 1, u = Math.min(1, Math.max(0, (t - .25) / d)), H = this.id === "mehar" ? 40 : 54;
+    const p = u === 1 ? n * H : u ? (1 - (1 - u) ** 3) * n * H + 3.4 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - .72) / .28))) : 0;
+    if (u === 0 || u === 1) return SIGN[seq[u * n]](g, x, 87);
+    for (let i = 0; i <= n; i++) { const y = p - i * H; if (y > -56 && y < 56) SIGN[seq[i]](g, x, 87 + y); } }
+  draw(t, T) { const { g, k, w, s, A } = this; if (!this.px) return; g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; box(g, 0, 0, this.cv.width, this.cv.height, w.bg);
+    const N = 24, span = N + 7;
+    for (let x = 0; x < N; x++) { const a = hash(w.seed, x, 1), tail = 7 + a % 5, head = (a % span + T * (span / 3.2) * (1 + (a >> 8) % 2)) % span;
+      for (let y = 0; y < N; y++) { const X = x * 9 + 1, Y = y * 9 + 2; if (X > 55 && X < 145 && Y > 42 || X > 22 && X < 178 && Y > 176) continue;
+        const d = Math.max(0, 1 - ((head - y + span) % span) / tail), z = hash(x, y, w.seed), c = hash(z, (T * 30 + z % 96) / (6 + z % 11) | 0, 3) % RAIN.length;
+        g.globalAlpha = w.low + (.98 - w.low) * d ** 1.25; g.drawImage(A, c * s, 0, s, s, X * k - s / 2, Y * k - s / 2, s, s); } }
+    g.globalAlpha = 1; g.drawImage(this.L, 0, 0); g.scale(k, k); w.pin(g, t);
+    g.save(); g.beginPath(); g.rect(51, 54, 98, 66); g.clip(); this.eye(w.eyes[0], 75.5, t, 1.25);
+    if (!(this.id === "utsav" && (t > 2.25 && t < 2.5 || t > 2.75 && t < 3))) this.eye(w.eyes[1], 124.5, t, 1.6); g.restore(); }
+}
+const faces = $$("[data-who]").map((b, i) => new Face(b, i * 700)); document.fonts?.ready.then(() => faces.forEach(f => f.size()));
+if (!calm) { let last = 0; const go = n => { requestAnimationFrame(go); if (n - last < 40) return; last = n; const T = performance.now(); for (const f of faces) if (f.live) f.draw(Math.max(0, (T - f.t0) / 1000) % 5.2, T / 1000); }; requestAnimationFrame(go); }
 
 /* ---- form: each finished field lights one >_ ---- */
 const form = $("#form"), send = $("#send"), msg = $("#msg"), lights = $$("#lights .u"), ORDER = [1, 2, 3, 0];
