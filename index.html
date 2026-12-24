@@ -398,6 +398,7 @@ footer .big{font-size:19.4vw;line-height:.86;letter-spacing:-.07em;margin:4vw 0 
 .menu a:hover,.menu a:active{background:var(--volt);color:var(--ink)}
 .track a{min-height:44px}
 }
+@keyframes fill{from{transform:scaleX(0)}to{transform:none}}
 @media(max-width:720px){
 :root{--gut:24px;--h3:18px}
 .burger{flex:none}
@@ -421,6 +422,10 @@ h2,.band>.wrap>.sub,.side .sub{text-align:center;margin-inline:auto;text-wrap:ba
 .stage{position:static;height:216px;margin:0 calc(var(--gut)*-1);border:0}
 .track a{display:grid;place-items:center;padding-top:0;text-align:center}
 .track{padding-bottom:0}
+.stage .track a{position:relative}
+.stage.auto .track a[aria-current]{border-color:#2B303B}
+.stage.auto .track a[aria-current]::before{content:"";position:absolute;inset:-4px 0 auto;height:4px;background:var(--volt);transform-origin:0 0;animation:fill 7s linear both}
+.stage.hold .track a::before{animation-play-state:paused!important}
 .steps{position:relative;display:grid;grid-template-columns:repeat(4,calc(100vw - 48px));gap:48px;margin-inline:-24px;padding:26px 24px 0;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
 .steps::-webkit-scrollbar{display:none}
 .step,.step:last-child{scroll-snap-align:center;justify-content:flex-start;padding-block:0;scroll-margin:0}
@@ -671,13 +676,20 @@ sf.onsize = () => { if (step >= 0) picture(step, 0); };
 /* ---- scroll: choose the step, and turn the mark in quarter steps ---- */
 const turn = $("#turn"); let queued = false;
 const swipe = matchMedia("(max-width:720px)"), stepRow = $(".steps"), goStep = i => stepRow.scrollBy({ left: steps[i].getBoundingClientRect().left - 24, behavior: calm ? "auto" : "smooth" });
-track.forEach((a, i) => a.addEventListener("click", e => { if (swipe.matches) { e.preventDefault(); goStep(i); } }));
-$("#next").addEventListener("click", () => { if (step < 3) goStep(step + 1); else $("#submit").scrollIntoView(); });
+/* on phones the steps play by themselves while they're on screen: the bar fills, then the row slides on. Choosing a step stops it until the section is seen again */
+const stageBox = $(".stage"); let auto = false, sliding = 0;
+const play4 = on => { auto = on && !calm && swipe.matches; stageBox.classList.toggle("auto", auto); };
+new IntersectionObserver(e => play4(e[e.length - 1].isIntersecting), { threshold: .45 }).observe(stepRow);
+swipe.addEventListener("change", () => play4(false));
+stageBox.addEventListener("animationend", e => { if (e.animationName === "fill" && auto) { sliding = performance.now() + 1500; goStep((step + 1) % 4); } });
+for (const el of [stageBox, stepRow]) { el.addEventListener("touchstart", () => stageBox.classList.add("hold"), { passive: true }); for (const t of ["touchend", "touchcancel"]) el.addEventListener(t, () => stageBox.classList.remove("hold"), { passive: true }); }
+track.forEach((a, i) => a.addEventListener("click", e => { if (swipe.matches) { e.preventDefault(); play4(false); goStep(i); } }));
+$("#next").addEventListener("click", () => { play4(false); if (step < 3) goStep(step + 1); else $("#submit").scrollIntoView(); });
 function scrolled() {
   queued = false; const mid = innerHeight * (innerWidth > 860 ? .5 : .7); let best = 0, bd = 1e9;
   const flat = swipe.matches, cx = innerWidth / 2;
   steps.forEach((s, i) => { const r = s.getBoundingClientRect(), d = flat ? Math.abs(r.left + r.width / 2 - cx) : Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
-  if (best !== step) { step = best; steps[best].classList.add("on"); $("#next").textContent = best < 3 ? "Next: " + track[best + 1].textContent : "Submit your idea"; track.forEach((a, i) => { a.classList.toggle("past", i < best); i === best ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); }); if (sf.n) { picture(step, calm ? 0 : 600); if (calm) sf.draw(1); } }
+  if (best !== step) { if (auto && step >= 0 && performance.now() > sliding) play4(false); step = best; steps[best].classList.add("on"); $("#next").textContent = best < 3 ? "Next: " + track[best + 1].textContent : "Submit your idea"; track.forEach((a, i) => { a.classList.toggle("past", i < best); i === best ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); }); if (sf.n) { picture(step, calm ? 0 : 600); if (calm) sf.draw(1); } }
   if (!calm) $(".spin", turn).style.transform = `rotate(${Math.floor((innerHeight - turn.getBoundingClientRect().top) / 240) * 90}deg)`;
 }
 stepRow.addEventListener("scroll", () => dispatchEvent(new Event("scroll")), { passive: true });
