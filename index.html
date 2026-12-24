@@ -296,10 +296,30 @@ a.win .go{text-decoration:underline;text-underline-offset:5px;text-decoration-th
 .f{margin-bottom:24px}
 .f label{display:block;font-weight:600;margin-bottom:8px}
 .f input,.f textarea{display:block;width:100%;min-height:54px;padding:13px 15px;border:2px solid #5B616C;border-radius:0;background:var(--night);color:var(--paper);font:500 17px/1.5 var(--mono);letter-spacing:-.02em;caret-color:var(--volt)}
-.f textarea{min-height:168px;resize:vertical}
+.f textarea{min-height:168px;max-height:60svh;resize:vertical;field-sizing:content}
+.f textarea[aria-invalid=true]+.game{border-color:#FF7A52}
 .f input::placeholder,.f textarea::placeholder{color:#8B919C;opacity:1}
 .f input:hover,.f textarea:hover{border-color:#8B919C}
 .f input:focus,.f textarea:focus{outline:0;border-color:var(--volt);box-shadow:0 0 0 1px var(--volt)}
+.f .game{margin-top:-2px;padding:16px 16px 18px;border:2px solid #5B616C;background:var(--disc)}
+.f:focus-within .game{border-color:var(--volt)}
+.gtop{display:flex;align-items:center;gap:16px;min-height:36px}
+.gface{flex:none;min-width:3.1ch;color:var(--volt);font:800 30px/1 var(--mono);letter-spacing:-.06em}
+.gtop b{font:800 20px/1.2 var(--mono);letter-spacing:-.04em;color:var(--paper)}
+.gbar{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;height:18px;margin:14px 0 12px}
+.gbar i{background:#2B313C;transition:background .01s calc(var(--i)*28ms)}
+.gbar i.lit{background:var(--volt)}
+.game p{min-height:1.6em;font:var(--fine);color:var(--paper)}
+.clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.clues button{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 11px;border:2px solid #5B616C;border-radius:0;background:none;color:var(--body);font:500 15px/1.2 var(--mono);letter-spacing:-.04em;text-align:left;cursor:pointer}
+.clues button::before{content:"+";flex:none;width:1ch;color:var(--volt);font-weight:800}
+.clues button:hover{border-color:var(--volt)}
+.clues .lit{border-color:var(--volt);background:var(--volt);color:var(--ink);font-weight:800}
+.clues .lit::before{content:">";color:var(--ink)}
+.game.up .gface{animation:hop .42s steps(6)}
+.game.no{animation:nope .4s steps(8)}
+@keyframes hop{0%,100%{transform:none}40%{transform:translateY(-9px)}70%{transform:translateY(3px)}}
+@keyframes nope{0%,100%{transform:none}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .f small{display:block;margin-top:8px;font:var(--fine);color:var(--soft)}
 .f .err{color:#FF9A7A}
 .f .err:empty{display:none}
@@ -320,7 +340,7 @@ a.win .go{text-decoration:underline;text-underline-offset:5px;text-decoration-th
   <div class="wrap">
     <div class="side" data-quiet>
       <h2 data-decode>Submit your idea</h2>
-      <p class="sub">This is how you apply to Terminal. One rough line is enough, and the best idea gets selected.</p>
+      <p class="sub">This is how you apply to Terminal. One clear line is enough, and the best idea gets selected.</p>
       <div class="meter">
         <svg class="mark" id="lights" data-mark="disc" viewBox="0 0 200 200" aria-hidden="true"></svg>
         <div><div class="word mono" id="fword" aria-hidden="true">_</div><small class="fine" id="count" aria-live="polite">0 of 4 filled in</small></div>
@@ -331,7 +351,15 @@ a.win .go{text-decoration:underline;text-underline-offset:5px;text-decoration-th
         <div class="f"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name"><small class="err" id="e-name"></small></div>
         <div class="f"><label for="f-id">BMS ID</label><input id="f-id" name="bmsid" placeholder="bms25001" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="e-id"><small class="err" id="e-id"></small></div>
         <div class="f"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digits" maxlength="16" aria-describedby="e-phone"><small class="err" id="e-phone"></small></div>
-        <div class="f"><label for="f-idea">Your idea</label><textarea id="f-idea" name="idea" maxlength="3000" placeholder="What is it, and who would use it?" aria-describedby="h-idea e-idea"></textarea><small id="h-idea">A product, a collaboration with another student body, a start-up or anything else.</small><small class="err" id="e-idea"></small></div>
+        <div class="f"><label for="f-idea">Your idea</label><textarea id="f-idea" name="idea" maxlength="3000" placeholder="What is it, and who would use it?" aria-describedby="e-idea g-next h-idea"></textarea>
+          <div class="game" id="game">
+            <div class="gtop"><span class="gface" id="g-face" aria-hidden="true">-_-</span><b id="g-level" aria-hidden="true">type your idea</b></div>
+            <div class="gbar" id="g-bar" aria-hidden="true"></div>
+            <p id="g-next">Say what you'd build.</p>
+            <div class="clues" id="clues"></div>
+            <span class="only" id="g-said" aria-live="polite"></span>
+          </div>
+          <small class="err" id="e-idea"></small><small id="h-idea">This checks how clear your idea is. The Terminal team picks the best one.</small></div>
         <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
         <button class="btn" id="send" type="submit">Submit your idea</button>
         <div id="msg" role="alert"></div>
@@ -630,11 +658,51 @@ if (!calm) { let last = 0; const go = n => { requestAnimationFrame(go); if (n - 
 const form = $("#form"), send = $("#send"), msg = $("#msg"), lights = $$("#lights .u"), ORDER = [1, 2, 3, 0];
 const bare = v => KINDS.reduce((s, k) => s.startsWith(k[2]) ? s.slice(k[2].length) : s, v).trim();
 const phone = v => v.replace(/[\s\-().]/g, "").replace(/^(\+?91|0)(?=\d{10}$)/, "");
+/* ---- the idea check: looks for four things in the text, on the page only. It measures clarity, not quality ---- */
+const CLUES = [
+  ["what it does", "It would ", "What would it do?",
+    /\b(apps?|web ?sites?|web ?apps?|sites?|tools?|bots?|chat ?bots?|platforms?|portals?|pages?|dashboards?|systems?|games?|extensions?|services?|stores?|marketplaces?|maps?|trackers?|calendars?|planners?|software|calculators?|librar(y|ies)|directory|devices?|machines?|kiosks?|sensors?|robots?|drones?|newsletters?|podcasts?|workshops?|hackathons?|events?|walls?|boards?|caf[eé]|canteen|laundry|delivery|rentals?|track\w*|find\w*|shar(e|es|ing)|book(s|ing)?|order\w*|deliver\w*|remind\w*|match\w*|sell\w*|rent\w*|connect\w*|automat\w*|compar\w*|predict\w*|recommend\w*|schedul\w*|organi[sz]\w*|teach\w*|recycl\w*|swap\w*|exchang\w*|split\w*|bana\w*|dhund\w*|bech\w*)\b|\b(it|which|that) (would|will|can|could|lets?|helps?|shows?|tells?|gives?|sends?)( \S+){2}|ऐप|वेबसाइट/iu],
+  ["who it's for", "It's for ", "Who would use it?",
+    /\b(students?|hostel\w*|seniors?|juniors?|freshers?|batch(es|mates?)?|class(es|mates?)?|clubs?|committees?|facult(y|ies)|prof(essor)?s?|teachers?|parents?|people|campus|college|institute|iim|bms|mba|everyone|anyone|users?|friends?|room ?mates?|girls|boys|women|men|kids|locals?|drivers?|customers?|shop ?keepers?|shops|vendors?|farmers?|patients?|doctors?|tourists?|travell?ers?|beginners?|creators?|artists?|athletes?|players?|readers?|sellers?|buyers?|owners?|business(es)?|companies|startups?|villages?|sirmaur|paonta|we|us|our|log|logon|bachch\w*|sabhi|sabke|hum|humare?|hamare?)\b|\bfor (?!(cabs?|the|a|an|my|fun|free|it|this|that|what|now)\b)\p{L}{4,}(ers|ors|ists|ents)\b|छात्र|लोग/iu],
+  ["problem it fixes", "Right now, ", "What problem does it fix?",
+    /\b(problems?|issues?|because|since|so that|can'?t|cannot|couldn'?t|don'?t|doesn'?t|won'?t|never|hard|difficult|tough|tir(ed|ing)|wast(e|es|ed|ing)|los(e|es|t|ing)|forg[eo]t\w*|miss(ed|es|ing)?|expensive|costly|costs?|cheap(er)?|late|wait(ing)?|queues?|confus\w*|manual(ly)?|by hand|instead|struggl\w*|sav(e|es|ing)|needs?|without|nobody|no one|no way|too (much|many|long|slow|few)|slow|crowded|stress\w*|scatter\w*|unsafe|safe(ty|r)?|easier|faster|quick(er|ly)?|avoid|stuck|empty|nahi+n?|dikkat|mushkil|pareshan\w*|problem|kho|mehnga)\b|\bright now,?( \S+){3}|समस्या|दिक्कत/iu],
+  ["first version", "The first version could ", "What's the smallest version we could build first?",
+    /\b(first|start(s|ing)? (with|by|small|off)|begin\w*|simple|basic|prototype|pilot|trial|mvp|demo|(google )?(sheets?|forms?)|excel|whats ?app|telegram|instagram|email|sms|notif\w*|alerts?|qr|scan\w*|upload\w*|log ?in|sign ?(in|up)|databases?|gps|bluetooth|python|javascript|react|html|spreadsheet|poll|survey|one (hostel|batch|class|club|week|month|page|floor|shop)|step|weeks?|weekend|using|jaise|pehle|shuru)\b|पहले/iu]];
+const QUESTION = CLUES.map(c => c[2]), STUB = new RegExp("(" + CLUES.map(c => c[1].trim().replace(",", ",?")).join("|") + ")\\s*$", "i");
+const readable = w => !/[a-z]/i.test(w) || (/[aeiouy]/i.test(w) || w.length < 5) && !/(.)\1\1|[bcdfghjklmnpqrstvwxz]{6}|asdf|sdfg|qwer|wert|zxcv|hjkl|jkl|dfgh/i.test(w) && w.length < 21;
+function judge(v) {
+  const t = bare(v).replace(/[\u2018\u2019]/g, "'").replace(STUB, ""), words = (t.toLowerCase().match(/[\p{L}\p{M}\d']+/gu) || []).filter(w => /\p{L}/u.test(w)), ok = words.filter(readable), n = new Set(ok).size;
+  if (n < 2 || ok.length < words.length * .6) return { n: 0, hit: [0, 0, 0, 0], pass: false, score: 0, level: 0, ask: QUESTION[0] };
+  const said = ok.join(" "), hit = CLUES.map(c => +(c[3].test(t) || c[3].test(said))), got = hit.reduce((a, b) => a + b), first = hit.indexOf(0);
+  // passes with what it does plus who or why, or simply enough detail in any wording
+  const pass = n >= 5 && hit[0] && (hit[1] || hit[2]) || n >= 12;
+  const level = !pass ? 0 : got === 4 && n >= 14 ? 3 : got >= 3 || n >= 22 ? 2 : 1;
+  let score = got * 3 + Math.min(4, Math.floor(n / 4)); score = [Math.min(4, score), Math.max(5, Math.min(8, score)), Math.max(9, Math.min(13, score)), 16][level];
+  return { n, hit, pass: !!pass, score, level, ask: first < 0 ? "Add a little more detail." : hit[0] && (hit[1] || hit[2]) && !pass ? "Say a little more about it." : QUESTION[pass ? hit.indexOf(0, 1) < 0 ? 0 : hit.indexOf(0, 1) : first] };
+}
+const LEVELS = [["-_-", "meh, too vague"], ["o_o", "not bad"], ["^_^", "now we're talking"], [">_<", "cool and doable"]];
+$("#g-bar").innerHTML = Array.from({ length: 16 }, (_, i) => `<i style="--i:${i % 4}"></i>`).join("");
+$("#clues").innerHTML = CLUES.map(c => `<button type="button">${c[0]}</button>`).join("");
+let was = 0, shown = "";
+const jolt = c => { const g = $("#game"); g.classList.remove("up", "no"); void g.offsetWidth; g.classList.add(c); };
+function game() {
+  const v = $("#f-idea").value, g = judge(v), empty = !bare(v), [face, word] = empty ? ["._.", "type your idea"] : LEVELS[g.level];
+  $("#g-face").textContent = face; $$("#g-bar i").forEach((b, i) => b.classList.toggle("lit", i < g.score));
+  $$("#clues button").forEach((b, i) => { b.classList.toggle("lit", !!g.hit[i]); b.setAttribute("aria-label", CLUES[i][0] + (g.hit[i] ? ", covered" : ", add this")); });
+  const next = $("#g-next"); next.textContent = empty ? "Say what you'd build." : g.level === 3 ? "All four clues found. Send it!" : g.pass ? "You can send it. To level up: " + g.ask.replace(/^[A-Z]/, c => c.toLowerCase()) : g.n ? g.ask : "Try a few plain words.";
+  if (word !== shown) { shown = word; decode($("#g-level"), word); $("#g-said").textContent = empty ? "" : `Idea check: ${word}. ${next.textContent}`; }
+  if (g.level > was) { jolt("up"); const b = ff.cv.getBoundingClientRect(), r = $("#g-face").getBoundingClientRect(); if (!calm) ff.wave(r.left - b.left, r.top - b.top); }
+  was = g.level;
+}
+$$("#clues button").forEach((b, i) => b.addEventListener("click", () => {
+  const a = $("#f-idea"); if (!judge(a.value).hit[i]) { const t = a.value.replace(/\s+$/, "").replace(STUB, "").replace(/\s+$/, ""), k = KINDS.some(k => t === k[2].trim()); a.value = (t ? t + (k || /[.!?,:]$/.test(t) ? " " : ". ") : "") + CLUES[i][1]; a.dispatchEvent(new Event("input", { bubbles: true })); }
+  a.focus(); a.setSelectionRange(a.value.length, a.value.length);
+}));
 const CHECK = {
   "f-name": v => v.trim().length > 1 ? "" : "Enter your full name.",
   "f-id": v => /^bms\d{5}$/i.test(v.replace(/\s/g, "")) ? "" : "Enter your ID as bms and five digits, like bms25001.",
   "f-phone": v => /^[6-9]\d{9}$/.test(phone(v)) ? "" : "Enter a 10-digit mobile number.",
-  "f-idea": v => bare(v).length > 9 ? "" : "Tell us a little about your idea. One rough line is enough."
+  "f-idea": v => { const g = judge(v); return g.pass ? "" : !g.n ? (bare(v) ? "We couldn't read that. Try a few plain words." : "Tell us your idea. One clear line is enough.") : "Too vague to build yet. " + g.ask; }
 };
 const ids = Object.keys(CHECK), bad = id => CHECK[id]($("#" + id).value);
 const fault = (id, t) => { $("#e-" + id.slice(2)).textContent = t; $("#" + id).setAttribute("aria-invalid", !!t); };
@@ -645,10 +713,10 @@ function meter() {
   $("#count").textContent = `${n} of 4 filled in`;
   decode($("#fword"), n ? WORDS[n - 1] : "_");
   if (n === 4 && had < 4) { $("#lights .spin").style.transform = `rotate(${++turns * 90}deg)`; burst(); }
-  had = n;
+  had = n; game();
 }
 form.addEventListener("input", e => { const id = e.target.id; if (!CHECK[id]) return; if ($("#" + id).getAttribute("aria-invalid") === "true") fault(id, bad(id)); meter(); });
-form.addEventListener("focusout", e => { const id = e.target.id; if (CHECK[id] && e.target.value.trim()) fault(id, bad(id)); });
+form.addEventListener("focusout", e => { const id = e.target.id; if (CHECK[id] && id !== "f-idea" && e.target.value.trim()) fault(id, bad(id)); });
 
 const sub = $("#submit"), ff = field($("canvas", sub), 18, sub);
 ff.onsize = () => ff.hush([$(".side", sub), $(".panel", sub)]);
@@ -657,7 +725,7 @@ function burst() { if (calm) return; const b = ff.cv.getBoundingClientRect(), r 
 form.addEventListener("submit", async e => {
   e.preventDefault(); msg.textContent = "";
   const wrong = ids.filter(id => { const t = bad(id); fault(id, t); return t; });
-  if (wrong.length) { $("#" + wrong[0]).focus(); return; }
+  if (wrong.length) { $("#" + wrong[0]).focus(); if (wrong.includes("f-idea")) jolt("no"); return; }
   if (!ENDPOINT) { msg.textContent = "This is a preview, so the form isn't connected yet. Nothing was sent."; return; }
   const data = { name: $("#f-name").value.trim(), bmsid: $("#f-id").value.replace(/\s/g, "").toLowerCase(), phone: phone($("#f-phone").value), idea: $("#f-idea").value.trim(), website: $("#f-web").value };
   send.disabled = true; send.textContent = "Submitting"; let k = 0;
