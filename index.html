@@ -94,25 +94,52 @@ h1{font-size:clamp(39px,6vw,78px)}
 <style>
 .work{background:var(--night);border-top:1px solid #1b1f28;padding-bottom:0}
 .flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,6vw,96px);margin-top:20px}
-.stage{position:sticky;top:76px;height:calc(100svh - 76px);display:grid;align-items:center}
+.stage{position:sticky;top:76px;height:calc(100svh - 76px);display:grid;grid-template-rows:minmax(0,1fr) auto;align-items:center;padding-bottom:28px}
 .stage canvas{width:100%;height:min(100%,620px)}
-.step{min-height:82svh;display:flex;flex-direction:column;justify-content:center}
+.step{min-height:92svh;display:flex;flex-direction:column;justify-content:center;padding-block:40px;scroll-margin-top:0}
 .step h3{font-size:clamp(44px,6.4vw,84px);color:var(--volt)}
-.step .sub{max-width:28em}
-@media(max-width:860px){.flow{display:flex;flex-direction:column;gap:0;margin-top:28px}.stage{order:-1;top:64px;height:40svh;margin-inline:calc(var(--gut)*-1);background:var(--night);border-block:1px solid #1b1f28;z-index:2}.stage canvas{height:100%}.step{min-height:50svh;padding-block:36px}.step .sub{margin-top:14px}}
+.step .what{margin-top:18px;font:800 var(--h3)/1.15 var(--mono);letter-spacing:-.04em}
+.step .sub{max-width:30em;margin-top:14px}
+.do{margin:22px 0 0;padding:0;list-style:none;display:grid;gap:10px;font:var(--sub);color:var(--paper)}
+.do li{position:relative;padding-left:30px}
+.do li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border:solid var(--volt);border-width:4px 4px 0 0;transform:rotate(45deg)}
+.log{max-width:540px;margin-top:30px;border:2px solid var(--volt);background:var(--disc)}
+.logbar{display:flex;align-items:center;gap:6px;height:38px;padding:0 14px;background:var(--volt);color:var(--ink)}
+.logbar i{width:9px;height:9px;background:var(--ink)}
+.logbar b{margin-left:auto;font:800 15px/1 var(--mono);letter-spacing:-.03em}
+.log dl{margin:0;padding:16px 16px 18px;display:grid;gap:8px;font:500 16px/1.45 var(--mono);letter-spacing:-.02em}
+.log dl div{display:grid;grid-template-columns:5.2ch minmax(0,1fr);gap:14px}
+.log dt{color:var(--volt);font-weight:800}
+.log dd{margin:0;color:var(--paper)}
+.arm .log dl div{clip-path:inset(0 100% 0 0)}
+.arm.on .log dl div{clip-path:inset(0);transition:clip-path .7s steps(26) calc(.35s + var(--i)*.75s)}
+.track{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.track a{padding-top:12px;border-top:4px solid #2B303B;color:var(--soft);font:800 17px/1.2 var(--mono);letter-spacing:-.04em;text-decoration:none;transition:border-color .2s,color .2s}
+.track a.past{border-color:#5F7D0C}
+.track a[aria-current]{border-color:var(--volt);color:var(--volt)}
+.track a:hover{color:var(--paper)}
+@media(max-width:860px){.flow{display:flex;flex-direction:column;gap:0;margin-top:28px}.stage{order:-1;top:64px;height:40svh;margin-inline:calc(var(--gut)*-1);background:var(--night);border-block:1px solid #1b1f28;z-index:2}.stage{height:29svh;padding-bottom:0}.stage canvas{height:100%}.track{gap:6px;padding:0 var(--gut) 10px}.track a{padding-top:8px;font-size:15px}.step{min-height:0;padding-block:48px;scroll-margin-top:calc(29svh - 34px)}}
 </style>
 <section class="band work" id="work">
   <div class="wrap">
     <h2 data-decode>How an idea becomes real here</h2>
-    <p class="sub">Every project goes through the same four steps, and you're part of all of them.</p>
+    <p class="sub">Every project goes through the same four steps, and you're part of all of them. Follow one example idea from start to finish.</p>
     <div class="flow">
       <div class="steps">
-        <article class="step"><h3>/spark</h3><p class="sub">It starts with a problem you keep running into. Bring it rough. We talk it through until there's something worth building.</p></article>
-        <article class="step"><h3>/code</h3><p class="sub">You join a small team and build a first version. You don't need to know how to code. You learn it here, on a real project.</p></article>
-        <article class="step"><h3>/debug</h3><p class="sub">We hand it to other students, watch what breaks and fix it. This is where most of the learning happens.</p></article>
-        <article class="step"><h3>/deploy</h3><p class="sub">It goes live, and people on campus start using it. Then we pick up the next idea.</p></article>
+        <article class="step" id="step-spark"><h3>/spark</h3><p class="what">Find a problem worth solving</p><p class="sub">It starts with something you keep running into. Bring it rough. We talk it through until there's something worth building.</p>
+          <ul class="do"><li>Tell us the problem in your own words</li><li>Talk to others who have it too</li><li>Choose the smallest version worth making</li></ul>
+          <div class="log"><p class="logbar"><i></i><i></i><i></i><b>example: sharing a cab</b></p><dl><div style="--i:0"><dt>idea</dt><dd>A cab to Dehradun costs too much alone.</dd></div><div style="--i:1"><dt>ask</dt><dd>Who else is going this weekend?</dd></div><div style="--i:2"><dt>plan</dt><dd>One page to find people to share with.</dd></div></dl></div></article>
+        <article class="step" id="step-code"><h3>/code</h3><p class="what">Build the first version together</p><p class="sub">You join a small team and make something that works. You don't need to know how to code. You learn it here, on a real project.</p>
+          <ul class="do"><li>Pick a part: code, design, writing or research</li><li>Learn what you need as you build</li><li>Show it early, before it's perfect</li></ul>
+          <div class="log"><p class="logbar"><i></i><i></i><i></i><b>example: sharing a cab</b></p><dl><div style="--i:0"><dt>team</dt><dd>Two coders, a designer and a writer.</dd></div><div style="--i:1"><dt>draw</dt><dd>Three screens, on paper first.</dd></div><div style="--i:2"><dt>build</dt><dd>Post a trip. Join a trip.</dd></div></dl></div></article>
+        <article class="step" id="step-debug"><h3>/debug</h3><p class="what">Test it with real people</p><p class="sub">We hand it to other students, watch what breaks and fix it. This is where most of the learning happens.</p>
+          <ul class="do"><li>Give it to people who didn't build it</li><li>Note where they get stuck</li><li>Fix it, then test it again</li></ul>
+          <div class="log"><p class="logbar"><i></i><i></i><i></i><b>example: sharing a cab</b></p><dl><div style="--i:0"><dt>test</dt><dd>Five friends try it before a long weekend.</dd></div><div style="--i:1"><dt>found</dt><dd>Nobody could tell which cabs were full.</dd></div><div style="--i:2"><dt>fixed</dt><dd>Full cabs now say so.</dd></div></dl></div></article>
+        <article class="step" id="step-deploy"><h3>/deploy</h3><p class="what">Launch it, then keep going</p><p class="sub">It goes live and people start using it. Some projects stay on campus, and some could grow into a start-up. Then we pick up the next idea.</p>
+          <ul class="do"><li>Launch it for everyone on campus</li><li>Keep improving it from what people say</li><li>Decide where it goes next</li></ul>
+          <div class="log"><p class="logbar"><i></i><i></i><i></i><b>example: sharing a cab</b></p><dl><div style="--i:0"><dt>live</dt><dd>The link goes out to every batch.</dd></div><div style="--i:1"><dt>heard</dt><dd>People want return trips too.</dd></div><div style="--i:2"><dt>next</dt><dd>Return trips, then other colleges.</dd></div></dl></div></article>
       </div>
-      <div class="stage"><canvas id="stage" role="img" aria-label="Pixel picture for the current step"></canvas></div>
+      <div class="stage"><canvas id="stage" role="img" aria-label="Pixel picture for the current step"></canvas><nav class="track" aria-label="The four steps"><a href="#step-spark">/spark</a><a href="#step-code">/code</a><a href="#step-debug">/debug</a><a href="#step-deploy">/deploy</a></nav></div>
     </div>
   </div>
 </section>
@@ -458,6 +485,7 @@ const code = Array.from({ length: 17 }, (_, y) => { const r = Array(26).fill("."
   if (y > 14) for (let k = 10; k < 16; k++) r[k] = "*"; return r.join(""); });
 const PICS = [bulb, code, bug, rocket], NAMES = ["light bulb", "code brackets", "bug", "rocket"];
 const steps = $$(".step"), sc = $("#stage"), sf = field(sc, (w, h) => Math.max(9, Math.floor(Math.min(w, h) / 27)), sc);
+const track = $$(".track a"); if (!calm) steps.forEach(s => s.classList.add("arm"));
 let step = -1;
 function picture(i, ms) {
   const p = PICS[i], w = p[0].length, x0 = Math.round((sf.C - w) / 2), y0 = Math.round((sf.R - p.length) / 2), m = new Uint8Array(sf.n);
@@ -471,7 +499,7 @@ const turn = $("#turn"); let queued = false;
 function scrolled() {
   queued = false; const mid = innerHeight * (innerWidth > 860 ? .5 : .7); let best = 0, bd = 1e9;
   steps.forEach((s, i) => { const r = s.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - mid); if (d < bd) { bd = d; best = i; } });
-  if (best !== step) { step = best; if (sf.n) { picture(step, calm ? 0 : 600); if (calm) sf.draw(1); } }
+  if (best !== step) { step = best; steps[best].classList.add("on"); track.forEach((a, i) => { a.classList.toggle("past", i < best); i === best ? a.setAttribute("aria-current", "step") : a.removeAttribute("aria-current"); }); if (sf.n) { picture(step, calm ? 0 : 600); if (calm) sf.draw(1); } }
   if (!calm) $(".spin", turn).style.transform = `rotate(${Math.floor((innerHeight - turn.getBoundingClientRect().top) / 240) * 90}deg)`;
 }
 addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(scrolled); } }, { passive: true });
