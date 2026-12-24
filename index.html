@@ -547,7 +547,7 @@ const KINDS = [
     ["Sign-ups and entry passes for your next event.", "One calendar for every club's plans.", "A photo wall that fills up during the fest."]],
   ["A start-up", "A business you'd like to test and grow.", "Start-up: ",
     [".....##.....", "....####....", "...######...", "...##..##...", "...##..##...", "...######...", "...######...", ".#.######.#.", ".##########.", ".###.##.###.", ".#...##...#.", ".....##....."],
-    ["A need people pay for", "Help with version one", "A business of its own"],
+    ["A gap in the market", "Help with version one", "A business of its own"],
     ["Laundry pick-up and drop for hostels.", "Second-hand books, passed on to juniors.", "Home-cooked meals from kitchens nearby."]]];
 $("#keys").innerHTML = KINDS.map(k => `<article class="key"><div class="face">${icon(k[3])}</div><h3>${k[0]}</h3><p class="say">${k[1]}</p>
 <dl>${["You bring", "We bring", "It becomes"].map((t, i) => `<div style="--i:${i}"><dt>${t}</dt><dd>${k[4][i]}</dd></div>`).join("")}</dl>
