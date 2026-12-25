@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Terminal, IIM Sirmaur</title>
-<meta name="description" content="Terminal is the new IT Club of IIM Sirmaur. Bring an idea and we'll build it together. Submissions close on Wednesday, 30 December.">
+<meta name="description" content="Terminal is the new IT Club of IIM Sirmaur. Bring an idea and we'll build it together. Submissions close on Thursday, 31 December.">
 <meta property="og:title" content="Terminal, the IT Club of IIM Sirmaur">
-<meta property="og:description" content="Bring an idea. We'll build it together. Submissions close on Wednesday, 30 December.">
+<meta property="og:description" content="Bring an idea. We'll build it together. Submissions close on Thursday, 31 December.">
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='100' fill='%230B0D12'/%3E%3Cg id='g' fill='none' stroke='%23C6FF1A' stroke-width='22'%3E%3Cpath d='M60 60 100 100 60 140M112 142h44'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -85,7 +85,7 @@ h1{font-size:clamp(39px,5.6vw,76px)}
       <h1>Bring an idea. We'll build it together.</h1>
       <p class="sub">Terminal is the new IT Club of IIM Sirmaur. We want a campus where anyone can build with technology, not just use it<span class="more">: learning together, solving real problems and taking good ideas beyond campus</span>.</p>
       <div class="acts"><a class="btn" href="#submit">Submit your idea</a><a class="t" href="#work">See how we work</a></div>
-      <p class="due fine">Submissions close on Wednesday, 30 December. <span data-left></span></p>
+      <p class="due fine">Submissions close on Thursday, 31 December. <span data-left></span></p>
     </div>
     <div class="logo" id="logo">
       <button type="button" aria-label="Replay the logo animation"><svg class="mark" data-mark viewBox="0 0 200 200" aria-hidden="true"></svg></button>
@@ -353,6 +353,11 @@ a.win .go{text-decoration:underline;text-underline-offset:5px;text-decoration-th
 .note{margin-top:22px}
 #msg{margin-top:20px;padding:14px 16px;border:2px solid #FF7A52;font-weight:400}
 #msg:empty{display:none}
+#msg a{color:var(--volt);font-weight:800}
+.clues.starts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.clues.starts button{justify-content:center;padding:0 6px;text-align:center}
+.clues.starts button::before{content:none}
+
 .done h3{font-size:var(--h3);line-height:1.1;color:var(--volt)}
 .done .sub{margin:12px 0 28px}
 @media(max-width:860px){.submit .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.meter{margin-top:28px}.meter svg{width:112px}}
@@ -371,24 +376,25 @@ a.win .go{text-decoration:underline;text-underline-offset:5px;text-decoration-th
     <div class="panel">
       <form id="form" novalidate>
         <div class="f"><label for="f-name">Full name</label><input id="f-name" name="name" autocomplete="name" maxlength="80" aria-describedby="e-name"><small class="err" id="e-name"></small></div>
-        <div class="f"><label for="f-id">BMS ID</label><input id="f-id" name="bmsid" placeholder="bms25001" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="e-id"><small class="err" id="e-id"></small></div>
+        <div class="f"><label for="f-id">BMS ID</label><input id="f-id" name="bmsid" placeholder="bms25001" inputmode="email" autocapitalize="none" autocomplete="off" spellcheck="false" maxlength="12" aria-describedby="e-id"><small class="err" id="e-id"></small></div>
         <div class="f"><label for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="10 digits" maxlength="16" aria-describedby="e-phone"><small class="err" id="e-phone"></small></div>
-        <div class="f"><label for="f-idea">Your idea</label><textarea id="f-idea" name="idea" maxlength="3000" placeholder="What is it, and who would use it?" aria-describedby="e-idea g-next h-idea"></textarea>
+        <div class="f"><label for="f-idea">Your idea</label><textarea id="f-idea" name="idea" maxlength="3000" placeholder="Like: an app to find someone to share a cab with" aria-describedby="e-idea g-next h-idea"></textarea>
           <div class="game" id="game">
             <div class="gtop"><span class="gface" id="g-face" aria-hidden="true">-_-</span><b id="g-level" aria-hidden="true">type your idea</b></div>
             <div class="gbar" id="g-bar" aria-hidden="true"></div>
-            <p id="g-next">Say what you'd build.</p>
+            <p id="g-next">One line is enough. Stuck? Tap one to begin.</p>
             <div class="clues" id="clues"></div>
             <span class="only" id="g-said" aria-live="polite"></span>
           </div>
           <small class="err" id="e-idea"></small><small id="h-idea">Just for fun. The Terminal team picks the best idea, not this bar.</small></div>
-        <div class="hp" aria-hidden="true"><label for="f-web">Leave this empty</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
-        <button class="btn" id="send" type="submit">Submit your idea</button>
+        <div class="hp" aria-hidden="true"><label for="f-extra">Leave this empty</label><input id="f-extra" name="extra" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" id="send" type="submit" disabled>Submit your idea</button>
+        <noscript><p class="note fine">This form needs JavaScript. You can also email your idea to terminal@iimsirmaur.ac.in with your name, BMS ID and phone number.</p></noscript>
         <div id="msg" role="alert"></div>
         <p class="note fine">Your details go to the Terminal team so we can contact you about your idea.</p>
       </form>
       <div class="done" id="done" tabindex="-1" hidden><h3>Idea received</h3><p class="sub" id="thanks"></p><button class="btn" id="again" type="button">Submit another idea</button></div>
-      <div class="done" id="closed" hidden><h3>Submissions are closed</h3><p class="sub">They closed on Wednesday, 30 December. Write to terminal@iimsirmaur.ac.in if you'd still like to talk to us.</p></div>
+      <div class="done" id="closed" hidden><h3>Submissions are closed</h3><p class="sub">They closed on Thursday, 31 December. Write to terminal@iimsirmaur.ac.in if you'd still like to talk to us.</p></div>
     </div>
   </div>
 </section>
@@ -482,7 +488,8 @@ a.win:hover,a.win:active{transform:none;box-shadow:0 8px 0 var(--ink)}
 .panel{padding:26px 18px;box-shadow:0 9px 0 var(--volt)}
 .panel .btn,.panel .btn:hover{box-shadow:0 6px 0 #5B616C;transform:none}
 .f{margin-bottom:22px}
-.f textarea{min-height:120px}
+.f textarea{min-height:104px}
+.clues.starts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .f #h-idea,.f .err,.note,.done{text-align:center;text-wrap:balance}
 .f .game{padding:18px 14px}
 .gtop{justify-content:center;gap:12px}
@@ -544,7 +551,7 @@ html.snow .gpin{position:sticky}
 {
 /* ============ SETTINGS ============ */
 const ENDPOINT = "https://script.google.com/macros/s/AKfycbyWsC99icym2wrposBDf8_sFGrwwqMWJDUQKw1WqmDGcUFd16p2n4zEc6qNsEPfH3JX/exec";                                   // paste the Google Apps Script web app link between the quotes
-const CLOSES = new Date("2026-12-30T23:59:59+05:30");  // form closes after this
+const CLOSES = new Date("2026-12-31T23:59:59+05:30");  // form closes after this
 /* ================================== */
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -841,42 +848,49 @@ const CLUES = [
     /\b(problems?|issues?|because|since|so that|can'?t|cannot|couldn'?t|don'?t|doesn'?t|won'?t|never|hard|difficult|tough|tir(ed|ing)|wast(e|es|ed|ing)|los(e|es|t|ing)|forg[eo]t\w*|miss(ed|es|ing)?|expensive|costly|costs?|cheap(er)?|late|wait(ing)?|queues?|confus\w*|manual(ly)?|by hand|instead|struggl\w*|sav(e|es|ing)|needs?|without|nobody|no one|no way|too (much|many|long|slow|few)|slow|crowded|stress\w*|scatter\w*|unsafe|safe(ty|r)?|easier|faster|quick(er|ly)?|avoid|stuck|empty|nahi+n?|dikkat|mushkil|pareshan\w*|problem|kho|mehnga)\b|\bright now,?( \S+){3}|समस्या|दिक्कत/iu],
   ["how to start", "The first version could ", "What's the smallest version we could build first?",
     /\b(first|start(s|ing)? (with|by|small|off)|begin\w*|simple|basic|prototype|pilot|trial|mvp|demo|(google )?(sheets?|forms?)|excel|whats ?app|telegram|instagram|email|sms|notif\w*|alerts?|qr|scan\w*|upload\w*|log ?in|sign ?(in|up)|databases?|gps|bluetooth|python|javascript|react|html|spreadsheet|poll|survey|one (hostel|batch|class|club|week|month|page|floor|shop)|step|weeks?|weekend|using|jaise|pehle|shuru)\b|पहले/iu]];
-const QUESTION = CLUES.map(c => c[2]), STUB = new RegExp("(" + CLUES.map(c => c[1].trim().replace(",", ",?")).join("|") + ")\\s*$", "i");
+const QUESTION = CLUES.map(c => c[2]), STARTS = ["An app that ", "A website for ", "A way to ", "My club needs "];
+const STUB = new RegExp("(" + CLUES.map(c => c[1].trim().replace(",", ",?")).join("|") + "|^(" + STARTS.map(s => s.trim()).join("|") + "))\\s*$", "i");
 const readable = w => !/[a-z]/i.test(w) || (/[aeiouy]/i.test(w) || w.length < 5) && !/(.)\1\1|[bcdfghjklmnpqrstvwxz]{6}|asdf|sdfg|qwer|wert|zxcv|hjkl|jkl|dfgh/i.test(w) && w.length < 21;
 function judge(v) {
   const t = bare(v).replace(/[\u2018\u2019]/g, "'").replace(STUB, ""), words = (t.toLowerCase().match(/[\p{L}\p{M}\d']+/gu) || []).filter(w => /\p{L}/u.test(w)), ok = words.filter(readable), n = new Set(ok).size;
   if (!n || ok.length < words.length * .4) return { n: 0, hit: [0, 0, 0, 0], pass: false, score: 0, level: 0, ask: QUESTION[0] };
   const said = ok.join(" "), hit = CLUES.map(c => +(c[3].test(t) || c[3].test(said))), got = hit.reduce((a, b) => a + b), first = hit.indexOf(0);
-  // any two clues, or a normal sentence. Anything less gets one friendly nudge, never a block
-  const pass = got > 1 || n >= 7;
-  const level = !pass ? 0 : got === 4 ? 3 : got === 3 || n >= 18 ? 2 : 1;
-  let score = got * 3 + Math.min(4, Math.floor(n / 4)); score = [Math.min(4, score), Math.max(5, Math.min(8, score)), Math.max(9, Math.min(13, score)), 16][level];
+  // three readable words are plenty. The check only cheers people on: it never holds an idea back
+  const pass = got > 1 || n >= 3;
+  const level = !pass ? 0 : got === 4 ? 3 : got === 3 || n >= 14 ? 2 : 1;
+  let score = got * 3 + Math.min(4, Math.floor(n / 4)); score = [Math.min(4, score), Math.max(8, Math.min(10, score)), Math.max(12, Math.min(14, score)), 16][level];
   return { n, hit, pass: !!pass, score, level, ask: first < 0 ? "" : QUESTION[pass ? hit.indexOf(0, 1) < 0 ? 0 : hit.indexOf(0, 1) : first] };
 }
 const LEVELS = [["o_o", "ooh, go on"], ["^o^", "nice one"], ["^_^", "now we're talking"], [">_<", "cool and doable"]];
 $("#g-bar").innerHTML = Array.from({ length: 16 }, (_, i) => `<i style="--i:${i % 4}"></i>`).join("");
-$("#clues").innerHTML = CLUES.map(c => `<button type="button">${c[0].split(" ")[0]}<span class="wide">${c[0].slice(c[0].indexOf(" "))}</span></button>`).join("");
-let was = 0, shown = "", nudged = false;
-const label = () => { send.textContent = nudged && !judge($("#f-idea").value).pass ? "Send it anyway" : "Submit your idea"; };
+let chips = "";
+function setChips(kind) {   // empty box: ways to start. Once there are words: optional extras
+  if (chips === kind) return; chips = kind; const box = $("#clues"); box.classList.toggle("starts", kind === "starts");
+  box.innerHTML = kind === "starts" ? STARTS.map(t => `<button type="button">${t.trim()}</button>`).join("") : CLUES.map(c => `<button type="button">${c[0].split(" ")[0]}<span class="wide">${c[0].slice(c[0].indexOf(" "))}</span></button>`).join("");
+}
+let was = 0, shown = "";
 const jolt = c => { const g = $("#game"); g.classList.remove("up", "no"); void g.offsetWidth; g.classList.add(c); };
 function game() {
   const v = $("#f-idea").value, g = judge(v), empty = !bare(v), [face, word] = empty ? ["._.", "type your idea"] : LEVELS[g.level];
   $("#g-face").textContent = face; $$("#g-bar i").forEach((b, i) => b.classList.toggle("lit", i < g.score));
-  $$("#clues button").forEach((b, i) => { b.classList.toggle("lit", !!g.hit[i]); b.setAttribute("aria-label", CLUES[i][0] + (g.hit[i] ? ", covered" : ", add this")); });
-  const next = $("#g-next"); next.textContent = empty ? "Say what you'd build." : g.level === 3 ? "All four clues found. Send it!" : g.pass ? "Good to go! Bonus clue: " + g.ask.replace(/^[A-Z]/, c => c.toLowerCase()) : g.n ? (nudged ? "One more clue? " + g.ask + " Or just send it." : g.ask) : "Try a few plain words.";
+  setChips(empty ? "starts" : "more"); if (!empty) $$("#clues button").forEach((b, i) => { b.classList.toggle("lit", !!g.hit[i]); b.setAttribute("aria-label", CLUES[i][0] + (g.hit[i] ? ", covered" : ", add this")); });
+  const next = $("#g-next"); next.textContent = empty ? "One line is enough. Stuck? Tap one to begin." : g.level === 3 ? "That covers everything. Send it!" : g.pass ? "That's enough to send. Want to add more? " + g.ask : g.n ? "Good start. A few more words?" : STUB.test(bare(v)) ? "Now finish the sentence." : "Try a few plain words.";
   if (word !== shown) { shown = word; decode($("#g-level"), word); $("#g-said").textContent = empty ? "" : `Idea check: ${word}. ${next.textContent}`; }
   if (g.level > was) { jolt("up"); const b = ff.cv.getBoundingClientRect(), r = $("#g-face").getBoundingClientRect(); if (!calm) ff.wave(r.left - b.left, r.top - b.top); }
-  was = g.level; label();
+  was = g.level;
 }
-$$("#clues button").forEach((b, i) => b.addEventListener("click", () => {
-  const a = $("#f-idea"); if (!judge(a.value).hit[i]) { const t = a.value.replace(/\s+$/, "").replace(STUB, "").replace(/\s+$/, ""), k = KINDS.some(k => t === k[2].trim()); a.value = (t ? t + (k || /[.!?,:]$/.test(t) ? " " : ". ") : "") + CLUES[i][1]; a.dispatchEvent(new Event("input", { bubbles: true })); }
-  a.focus(); a.setSelectionRange(a.value.length, a.value.length);
-}));
+$("#clues").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const i = $$("#clues button").indexOf(b), a = $("#f-idea");
+  if (chips === "starts") a.value = a.value.replace(/\s*$/, m => a.value.trim() ? " " : "") + STARTS[i];
+  else if (!judge(a.value).hit[i]) { const t = a.value.replace(/\s+$/, "").replace(STUB, "").replace(/\s+$/, ""), k = KINDS.some(k => t === k[2].trim()); a.value = (t ? t + (k || /[.!?,:]$/.test(t) ? " " : ". ") : "") + CLUES[i][1]; }
+  a.dispatchEvent(new Event("input", { bubbles: true })); a.focus(); a.setSelectionRange(a.value.length, a.value.length);
+});
+const bmsid = v => { const m = v.toLowerCase().replace(/[\s._-]/g, "").match(/^(?:bms)?(\d{5})(?:@.*)?$/); return m ? "bms" + m[1] : v.trim(); };   // 25001, BMS 25001 and the institute email all work
 const CHECK = {
   "f-name": v => v.trim().length > 1 ? "" : "Enter your full name.",
-  "f-id": v => /^bms\d{5}$/i.test(v.replace(/\s/g, "")) ? "" : "Enter your ID as bms and five digits, like bms25001.",
+  "f-id": v => /^bms\d{5}$/.test(bmsid(v)) ? "" : "Enter your ID, like bms25001 or just 25001.",
   "f-phone": v => /^[6-9]\d{9}$/.test(phone(v)) ? "" : "Enter a 10-digit mobile number.",
-  "f-idea": v => { const g = judge(v); return g.n ? "" : bare(v) ? "We couldn't read that one. Try a few plain words." : "Tell us your idea. One rough line is enough."; }
+  "f-idea": v => { const g = judge(v); return g.n ? "" : STUB.test(bare(v)) ? "Finish the sentence. A few words are enough." : bare(v) ? "We couldn't read that one. Try a few plain words." : "Tell us your idea. One rough line is enough."; }
 };
 const ids = Object.keys(CHECK), bad = id => CHECK[id]($("#" + id).value);
 const fault = (id, t) => { $("#e-" + id.slice(2)).textContent = t; $("#" + id).setAttribute("aria-invalid", !!t); };
@@ -889,35 +903,48 @@ function meter() {
   if (n === 4 && had < 4) { $("#lights .spin").style.transform = `rotate(${++turns * 90}deg)`; burst(); }
   had = n; game();
 }
-form.addEventListener("input", e => { const id = e.target.id; if (!CHECK[id]) return; if ($("#" + id).getAttribute("aria-invalid") === "true") fault(id, bad(id)); meter(); });
+/* what's typed survives a refresh: the idea stays on this device, personal details only until the tab closes, and both are cleared once it's submitted */
+const store = (k, v) => { for (const [box, list] of [["localStorage", ["f-idea"]], ["sessionStorage", ["f-name", "f-id", "f-phone"]]]) try { for (const id of list) if (k === "load") { const t = self[box].getItem("terminal-" + id); if (t && !$("#" + id).value) $("#" + id).value = t; } else if (k === "clear") self[box].removeItem("terminal-" + id); else self[box].setItem("terminal-" + id, $("#" + id).value); } catch {} };
+form.addEventListener("input", e => { const id = e.target.id; if (!CHECK[id]) return; if ($("#" + id).getAttribute("aria-invalid") === "true") fault(id, bad(id)); meter(); store("save"); });
 form.addEventListener("focusout", e => { const id = e.target.id; if (CHECK[id] && id !== "f-idea" && e.target.value.trim()) fault(id, bad(id)); });
 
 const sub = $("#submit"), ff = field($("canvas", sub), 18, sub);
 ff.onsize = () => ff.hush([$(".side", sub), $(".panel", sub)]);
 function burst() { if (calm) return; const b = ff.cv.getBoundingClientRect(), r = $("#lights").getBoundingClientRect(); ff.wave(r.left - b.left + r.width / 2, r.top - b.top + r.height / 2); }
 
+/* sending: tries three times, and one key per submission means a repeat is never saved twice */
+let key = "", busy = false;
+const newKey = () => { key = (self.crypto?.randomUUID?.() || Date.now() + "-" + Math.random()) + ""; }; newKey();
+form.addEventListener("input", newKey);
+async function post(data) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 22000);
+  try { const r = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data), signal: stop.signal }); return await r.json(); }   // plain text body, so no preflight
+  catch { return { ok: false, error: "network" }; } finally { clearTimeout(timer); }
+}
+function trouble(why, data) {
+  msg.textContent = why === "closed" ? "Submissions have closed, so this wasn't saved." : why === "invalid" ? "Something didn't look right. Check your BMS ID and phone number, then try again." : navigator.onLine === false ? "You're offline. Your idea is safe here. Connect to the internet and tap submit again." : "It didn't go through. Everything you typed is still here, so try again in a minute.";
+  if (why === "invalid") return;
+  const a = document.createElement("a"); a.textContent = "email it to us"; a.href = "mailto:terminal@iimsirmaur.ac.in?subject=" + encodeURIComponent("My idea for Terminal") + "&body=" + encodeURIComponent(`Name: ${data.name}\nBMS ID: ${data.bmsid}\nPhone: ${data.phone}\n\nMy idea:\n${data.idea.slice(0, 1500)}`);
+  msg.append(" You can also ", a, ".");
+}
 form.addEventListener("submit", async e => {
-  e.preventDefault(); msg.textContent = "";
+  e.preventDefault(); if (busy) return; msg.textContent = "";
   const wrong = ids.filter(id => { const t = bad(id); fault(id, t); return t; });
   if (wrong.length) { $("#" + wrong[0]).focus(); return; }
-  if (!nudged && !judge($("#f-idea").value).pass) { nudged = true; game(); jolt("no"); $("#g-said").textContent = $("#g-next").textContent; return; }   // asks once, then lets it through
-  if (!ENDPOINT) { msg.textContent = "This is a preview, so the form isn't connected yet. Nothing was sent."; return; }
-  const data = { name: $("#f-name").value.trim(), bmsid: $("#f-id").value.replace(/\s/g, "").toLowerCase(), phone: phone($("#f-phone").value), idea: $("#f-idea").value.trim(), website: $("#f-web").value };
-  send.disabled = true; send.textContent = "Submitting"; let k = 0;
+  const data = { name: $("#f-name").value.trim(), bmsid: bmsid($("#f-id").value), phone: phone($("#f-phone").value), idea: $("#f-idea").value.trim(), extra: $("#f-extra").value, key };
+  busy = send.disabled = true; send.textContent = "Submitting"; let k = 0, j;
   const relay = calm ? 0 : setInterval(() => { k++; lights.forEach((u, i) => u.style.opacity = i === k % 4 ? 1 : .25); }, 125);
-  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 25000);
-  try {
-    const r = await fetch(ENDPOINT, { method: "POST", body: JSON.stringify(data), signal: stop.signal });   // plain text body, so no preflight
-    const j = await r.json(); if (!j.ok) throw new Error(j.error || "");
-    $("#thanks").textContent = `Thanks, ${data.name}. If your idea is selected, we'll contact you on ${data.phone}.`;
-    form.reset(); form.hidden = true; $("#done").hidden = false; $("#done").focus({ preventScroll: true }); $("#done").scrollIntoView({ block: "center" });
-  } catch (err) {
-    msg.textContent = err.message === "closed" ? "Submissions have closed, so this wasn't saved." : "Your idea wasn't submitted. Check your internet and try again. What you typed is still here.";
-  } finally {
-    clearTimeout(timer); clearInterval(relay); send.disabled = false; if (form.hidden) nudged = false; label();
-    if (form.hidden) { lights.forEach(u => u.style.opacity = 1); $("#lights .spin").style.transform = `rotate(${++turns * 90}deg)`; $("#count").textContent = "Submitted"; decode($("#fword"), "terminal", 3); burst(); had = 0; } else meter();
+  for (const pause of [0, 1500, 4000]) {
+    if (pause) { send.textContent = "Still trying"; await wait(pause); }
+    j = await post(data); if (j.ok || j.error === "closed" || j.error === "invalid") break;
   }
+  clearInterval(relay); busy = send.disabled = false; send.textContent = "Submit your idea";
+  if (!j.ok) { trouble(j.error, data); meter(); return; }
+  $("#thanks").textContent = `Thanks, ${data.name}. If your idea is selected, we'll contact you on ${data.phone}.`;
+  store("clear"); newKey(); form.reset(); game(); form.hidden = true; $("#done").hidden = false; $("#done").focus({ preventScroll: true }); $("#done").scrollIntoView({ block: "center" });
+  lights.forEach(u => u.style.opacity = 1); $("#lights .spin").style.transform = `rotate(${++turns * 90}deg)`; $("#count").textContent = "Submitted"; decode($("#fword"), "terminal", 3); burst(); had = 0;
 });
+store("load"); send.disabled = false;
 $("#again").addEventListener("click", () => { $("#done").hidden = true; form.hidden = false; ids.forEach(id => fault(id, "")); meter(); $("#f-name").focus(); });
 
 /* ---- phones: section menu, and swipeable rows with a tab for each card ---- */
@@ -977,6 +1004,5 @@ const start = () => { fit(); fields.forEach(f => f.size()); meter(); scrolled();
 Promise.race([document.fonts?.ready ?? 0, wait(1200)]).then(start, start);
 }
 </script>
-<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
