@@ -85,7 +85,6 @@ h1{font-size:clamp(39px,5.6vw,76px)}
       <h1>Bring an idea. We'll build it together.</h1>
       <p class="sub">Terminal is the new IT Club of IIM Sirmaur. We want a campus where anyone can build with technology, not just use it<span class="more">: learning together, solving real problems and taking good ideas beyond campus</span>.</p>
       <div class="acts"><a class="btn" href="#submit">Submit your idea</a><a class="t" href="#work">See how we work</a></div>
-      <p class="due fine">Submissions close on Thursday, 31 December. <span data-left></span></p>
     </div>
     <div class="logo" id="logo">
       <button type="button" aria-label="Replay the logo animation"><svg class="mark" data-mark viewBox="0 0 200 200" aria-hidden="true"></svg></button>
@@ -965,7 +964,6 @@ for (const [q, names, what] of [[".wins", ["Dincharya", "Compass", "Clubs"], "Pr
 /* ---- closing date ---- */
 const day = d => Math.floor((d.getTime() + 19800000) / 864e5), left = day(CLOSES) - day(new Date());   // days in India time
 if (Date.now() > CLOSES) { form.hidden = true; $("#closed").hidden = false; $(".meter").hidden = true; }
-else $("[data-left]").textContent = left > 1 ? `${left} days left.` : left === 1 ? "1 day left." : "Today is the last day.";
 
 
 /* ---- Christmas snow: small pixel flakes behind the words. It switches itself off after SNOW_UNTIL ---- */
