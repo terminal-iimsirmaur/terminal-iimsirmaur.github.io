@@ -528,6 +528,12 @@ h1{font-size:33px}
 .acts .btn,.acts .btn:hover{width:auto}
 .hero .due{margin-top:12px}
 }
+/* Christmas snow: a layer between each section's background and its words */
+html.snow :is(.hero,.submit){isolation:auto}
+html.snow :is(.hero canvas,.submit>canvas:first-child){z-index:0}
+html.snow :is(.wrap,.gpin,footer>*){position:relative;z-index:1}
+html.snow .gpin{position:sticky}
+#snow{position:fixed;inset:0;z-index:0;width:100%;height:100%;pointer-events:none}
 </style>
 <footer>
   <div class="row"><span>The IT Club of IIM Sirmaur</span><a href="mailto:terminal@iimsirmaur.ac.in">terminal@iimsirmaur.ac.in</a></div>
@@ -934,6 +940,37 @@ const day = d => Math.floor((d.getTime() + 19800000) / 864e5), left = day(CLOSES
 if (Date.now() > CLOSES) { form.hidden = true; $("#closed").hidden = false; $(".meter").hidden = true; }
 else $("[data-left]").textContent = left > 1 ? `${left} days left.` : left === 1 ? "1 day left." : "Today is the last day.";
 
+
+/* ---- Christmas snow: small pixel flakes behind the words. It switches itself off after SNOW_UNTIL ---- */
+const SNOW_UNTIL = new Date("2026-12-26T00:00:00+05:30");
+if (!calm && Date.now() < SNOW_UNTIL) {
+  const cv = document.createElement("canvas"), g = cv.getContext("2d"), secs = [...$$("main>section"), $("footer")];
+  const TINT = { goals: "255,255,255", kinds: "150,170,188", projects: "150,170,188", FOOTER: "255,255,255" }, tint = secs.map(e => TINT[e.id || e.tagName] || "236,242,232");
+  cv.id = "snow"; cv.setAttribute("aria-hidden", "true"); document.body.append(cv); document.documentElement.classList.add("snow");
+  let W, H, R, turnOf = 0, flakes = [], was = scrollY, prev = 0, t0 = 0;
+  const SHAPE = [["#"], [".#.", "###", ".#."], ["..#..", ".#.#.", "#.#.#", ".#.#.", "..#.."]].map(m => m.flatMap((r, y) => [...r].flatMap((c, x) => c === "#" ? [[x - (r.length - 1) / 2, y - (m.length - 1) / 2]] : [])));
+  const KIND = [[0, 2.4, .24, 15], [1, 2, .42, 26], [2, 2, .8, 38]];   // far, middle, near: shape, pixel size, strength, speed
+  const flake = (_, i) => { const n = i % 9 < 4 ? 0 : i % 9 < 7 ? 1 : 2, [m, s, a, v] = KIND[n]; return { m: SHAPE[m], s, a: a * (.8 + Math.random() * .3), v: v * (.8 + Math.random() * .4), z: n / 2, x: Math.random() * W, y: Math.random() * H, w: Math.random() * 6.3, q: .25 + Math.random() * .4, d: 1, to: 1 }; };
+  const size = () => { const w = innerWidth, h = cv.clientHeight || innerHeight; if (w === W && Math.abs(h - H) < 90) return; W = w; H = h; R = Math.min(2, devicePixelRatio || 1); cv.width = W * R; cv.height = H * R; flakes = Array.from({ length: Math.round(Math.min(130, 22 + W * H / 11000)) }, flake); };
+  const fall = n => {
+    requestAnimationFrame(fall); if (document.hidden) { prev = n; return; }
+    const dt = Math.min(.05, (n - prev) / 1000); prev = n; t0 = t0 || n;
+    const ds = scrollY - was; was = scrollY; const edge = secs.map(e => e.getBoundingClientRect().bottom), show = Math.min(1, (n - t0) / 1800);
+    g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, W, H);
+    turnOf = (turnOf + 1) % 10;
+    for (const [i, f] of flakes.entries()) {
+      // a tenth of the flakes look each frame: behind words they fade, so reading stays easy
+      if (i % 10 === turnOf) f.to = document.elementFromPoint(f.x, f.y)?.closest("p,li,h1,h2,h3,dt,dd,label,small,b,.track,.word") ? .12 : 1;
+      f.d += (f.to - f.d) * Math.min(1, dt * 6);
+      f.w += dt * f.q; f.x += Math.sin(f.w) * dt * (6 + f.z * 12); f.y += f.v * dt - ds * (.15 + f.z * .45);
+      if (f.y > H + 12) { f.y -= H + 24; f.x = Math.random() * W; } else if (f.y < -12) f.y += H + 24;
+      if (f.x > W + 8) f.x = -8; else if (f.x < -8) f.x = W + 8;
+      const k = edge.findIndex(b => f.y < b); g.fillStyle = `rgba(${tint[k < 0 ? tint.length - 1 : k]},${f.a * f.d * show})`;
+      const X = Math.round(f.x * R) / R, Y = Math.round(f.y * R) / R; for (const [a, b] of f.m) g.fillRect(X + a * f.s, Y + b * f.s, f.s, f.s);
+    }
+  };
+  size(); addEventListener("resize", size); requestAnimationFrame(fall);
+}
 /* ---- start ---- */
 if (!calm) logo.classList.add("boot");
 const start = () => { fit(); fields.forEach(f => f.size()); meter(); scrolled(); if (calm) fields.forEach(f => f.n && f.draw(1)); else { requestAnimationFrame(loop); play(true); } };
