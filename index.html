@@ -7,6 +7,13 @@
 <meta name="description" content="Terminal is the new IT Club of IIM Sirmaur. Bring an idea and we'll build it together. Submissions close on Thursday, 31 December.">
 <meta property="og:title" content="Terminal, the IT Club of IIM Sirmaur">
 <meta property="og:description" content="Bring an idea. We'll build it together. Submissions close on Thursday, 31 December.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://terminal-iimsirmaur.github.io/">
+<meta property="og:image" content="https://terminal-iimsirmaur.github.io/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Terminal logo beside the words: Bring an idea. We'll build it together.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050608">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='100' fill='%230B0D12'/%3E%3Cg id='g' fill='none' stroke='%23C6FF1A' stroke-width='22'%3E%3Cpath d='M60 60 100 100 60 140M112 142h44'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +21,7 @@
 <style>
 :root{color-scheme:dark;--volt:#C6FF1A;--ink:#0B0D12;--night:#050608;--disc:#10131A;--paper:#F7F6F0;--soft:#B4B9C2;--body:#DADDE2;--sub:400 var(--text)/1.65 var(--mono);--fine:400 var(--small)/1.6 var(--mono);--text:16px;--small:14px;--h3:clamp(21px,2vw,27px);--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;--gut:max(5vw,18px);--snap:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 button,input,textarea{font:inherit;letter-spacing:inherit}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--night);color:var(--paper);font:400 var(--text)/1.65 var(--mono);letter-spacing:-.02em;overflow-x:clip}
@@ -282,6 +290,7 @@ a.win .go{text-decoration:underline;text-underline-offset:5px;text-decoration-th
 .key .eg .typed::before,.key .eg .room::before{content:"> ";color:var(--volt);font-weight:800}
 .key .eg .typed.typing::after{content:"";display:inline-block;width:.6em;height:1.05em;margin-left:2px;vertical-align:-.16em;background:var(--volt)}
 .key .btn{margin-block:22px 24px;background:var(--ink);color:var(--volt);box-shadow:none}
+.key.shut .log{margin-bottom:24px}
 .key .btn:hover{transform:none;background:var(--volt);color:var(--ink)}
 .key .btn:active{transform:translate(3px,3px)}
 .key:has(.btn:hover) .face,.key:has(.btn:focus-visible) .face{background:var(--ink);color:var(--volt)}
@@ -328,19 +337,11 @@ a.win .go{text-decoration:underline;text-underline-offset:5px;text-decoration-th
 .gbar i{background:#2B313C;transition:background .01s calc(var(--i)*28ms)}
 .gbar i.lit{background:var(--volt)}
 .game p{min-height:1.6em;font:var(--fine);color:var(--paper)}
-.clues .wide{white-space:pre}
 .clues{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
-.clues button{display:flex;align-items:center;min-height:44px;padding:0 11px;border:2px solid #5B616C;border-radius:0;background:none;color:var(--body);font:400 var(--text)/1.2 var(--mono);letter-spacing:-.045em;text-align:left;cursor:pointer}
-.clues button::before{content:"+";flex:none;width:1ch;margin-right:9px;color:var(--volt);font-weight:800}
+.clues button{min-height:44px;padding:0 6px;border:2px solid #5B616C;border-radius:0;background:none;color:var(--body);font:400 var(--text)/1.2 var(--mono);letter-spacing:-.045em;cursor:pointer}
 .clues button:hover{border-color:var(--volt)}
-.clues .lit{border-color:var(--volt);background:var(--volt);color:var(--ink);font-weight:800}
-.clues .lit::before{content:">";color:var(--ink)}
 .game.up .gface{animation:hop .42s steps(6)}
-.game.no .gface{animation:nope .5s steps(10)}
-.clues .lit{animation:pop .3s steps(6)}
 @keyframes hop{0%,100%{transform:none}40%{transform:translateY(-9px)}70%{transform:translateY(3px)}}
-@keyframes nope{0%,100%{transform:none}20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
-@keyframes pop{0%{transform:scale(.94)}60%{transform:scale(1.05)}100%{transform:none}}
 .f small{display:block;margin-top:8px;font:var(--fine);color:var(--soft)}
 .f .err{color:#FF9A7A}
 .f .err:empty{display:none}
@@ -353,9 +354,6 @@ a.win .go{text-decoration:underline;text-underline-offset:5px;text-decoration-th
 #msg{margin-top:20px;padding:14px 16px;border:2px solid #FF7A52;font-weight:400}
 #msg:empty{display:none}
 #msg a{color:var(--volt);font-weight:800}
-.clues.starts{grid-template-columns:repeat(2,minmax(0,1fr))}
-.clues.starts button{justify-content:center;padding:0 6px;text-align:center}
-.clues.starts button::before{content:none}
 
 .done h3{font-size:var(--h3);line-height:1.1;color:var(--volt)}
 .done .sub{margin:12px 0 28px}
@@ -488,17 +486,14 @@ a.win:hover,a.win:active{transform:none;box-shadow:0 8px 0 var(--ink)}
 .panel .btn,.panel .btn:hover{box-shadow:0 6px 0 #5B616C;transform:none}
 .f{margin-bottom:22px}
 .f textarea{min-height:104px}
-.clues.starts{grid-template-columns:repeat(2,minmax(0,1fr))}
 .f #h-idea,.f .err,.note,.done{text-align:center;text-wrap:balance}
 .f .game{padding:18px 14px}
 .gtop{justify-content:center;gap:12px}
 .gtop b{white-space:nowrap;font-size:var(--text)}
 .gface{font-size:24px}
 .game p{min-height:3.2em;display:grid;place-items:center;text-align:center;text-wrap:balance}
-.clues{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-.clues button{justify-content:center;padding:0;font-size:var(--small)}
-.clues button::before{margin-right:3px}
-.clues .wide{display:none}
+.clues{gap:6px;margin-top:12px}
+.clues button{font-size:var(--small)}
 footer{padding-top:36px}
 .gflow{height:300svh}
 footer .row{flex-direction:column;align-items:center;gap:0}
@@ -837,51 +832,37 @@ if (!calm) { let last = 0; const go = n => { requestAnimationFrame(go); if (n - 
 const form = $("#form"), send = $("#send"), msg = $("#msg"), lights = $$("#lights .u"), ORDER = [1, 2, 3, 0];
 const bare = v => KINDS.reduce((s, k) => s.startsWith(k[2]) ? s.slice(k[2].length) : s, v).trim();
 const phone = v => v.replace(/[\s\-().]/g, "").replace(/^(\+?91|0)(?=\d{10}$)/, "");
-/* ---- the idea check: looks for four things in the text, on the page only. It measures clarity, not quality ---- */
-const CLUES = [
-  ["what it does", "It would ", "What would it do?",
-    /\b(apps?|web ?sites?|web ?apps?|sites?|tools?|bots?|chat ?bots?|platforms?|portals?|pages?|dashboards?|systems?|games?|extensions?|services?|stores?|marketplaces?|maps?|trackers?|calendars?|planners?|software|calculators?|librar(y|ies)|directory|devices?|machines?|kiosks?|sensors?|robots?|drones?|newsletters?|podcasts?|workshops?|hackathons?|events?|walls?|boards?|caf[eé]|canteen|laundry|delivery|rentals?|track\w*|find\w*|shar(e|es|ing)|book(s|ing)?|order\w*|deliver\w*|remind\w*|match\w*|sell\w*|rent\w*|connect\w*|automat\w*|compar\w*|predict\w*|recommend\w*|schedul\w*|organi[sz]\w*|teach\w*|recycl\w*|swap\w*|exchang\w*|split\w*|bana\w*|dhund\w*|bech\w*)\b|\b(it|which|that) (would|will|can|could|lets?|helps?|shows?|tells?|gives?|sends?)( \S+){2}|ऐप|वेबसाइट/iu],
-  ["who it's for", "It's for ", "Who would use it?",
-    /\b(students?|hostel\w*|seniors?|juniors?|freshers?|batch(es|mates?)?|class(es|mates?)?|clubs?|committees?|facult(y|ies)|prof(essor)?s?|teachers?|parents?|people|campus|college|institute|iim|bms|mba|everyone|anyone|users?|friends?|room ?mates?|girls|boys|women|men|kids|locals?|drivers?|customers?|shop ?keepers?|shops|vendors?|farmers?|patients?|doctors?|tourists?|travell?ers?|beginners?|creators?|artists?|athletes?|players?|readers?|sellers?|buyers?|owners?|business(es)?|companies|startups?|villages?|sirmaur|paonta|we|us|our|log|logon|bachch\w*|sabhi|sabke|hum|humare?|hamare?)\b|\bfor (?!(cabs?|the|a|an|my|fun|free|it|this|that|what|now)\b)\p{L}{4,}(ers|ors|ists|ents)\b|छात्र|लोग/iu],
-  ["why it matters", "Right now, ", "What problem does it fix?",
-    /\b(problems?|issues?|because|since|so that|can'?t|cannot|couldn'?t|don'?t|doesn'?t|won'?t|never|hard|difficult|tough|tir(ed|ing)|wast(e|es|ed|ing)|los(e|es|t|ing)|forg[eo]t\w*|miss(ed|es|ing)?|expensive|costly|costs?|cheap(er)?|late|wait(ing)?|queues?|confus\w*|manual(ly)?|by hand|instead|struggl\w*|sav(e|es|ing)|needs?|without|nobody|no one|no way|too (much|many|long|slow|few)|slow|crowded|stress\w*|scatter\w*|unsafe|safe(ty|r)?|easier|faster|quick(er|ly)?|avoid|stuck|empty|nahi+n?|dikkat|mushkil|pareshan\w*|problem|kho|mehnga)\b|\bright now,?( \S+){3}|समस्या|दिक्कत/iu],
-  ["how to start", "The first version could ", "What's the smallest version we could build first?",
-    /\b(first|start(s|ing)? (with|by|small|off)|begin\w*|simple|basic|prototype|pilot|trial|mvp|demo|(google )?(sheets?|forms?)|excel|whats ?app|telegram|instagram|email|sms|notif\w*|alerts?|qr|scan\w*|upload\w*|log ?in|sign ?(in|up)|databases?|gps|bluetooth|python|javascript|react|html|spreadsheet|poll|survey|one (hostel|batch|class|club|week|month|page|floor|shop)|step|weeks?|weekend|using|jaise|pehle|shuru)\b|पहले/iu]];
-const QUESTION = CLUES.map(c => c[2]), STARTS = ["An app that ", "A website for ", "A way to ", "My club needs "];
-const STUB = new RegExp("(" + CLUES.map(c => c[1].trim().replace(",", ",?")).join("|") + "|^(" + STARTS.map(s => s.trim()).join("|") + "))\\s*$", "i");
+/* ---- the idea check: on the page only. It flags an idea that is very vague and asks for nothing specific. It never blocks one ---- */
+const STARTS = ["An app that ", "A website for ", "A way to ", "My club needs "], STUB = new RegExp("^(" + STARTS.map(s => s.trim()).join("|") + ")\\s*$", "i");
+/* words that say nothing about the idea by themselves. One word outside this list, in a line of two or more, is enough */
+const FILLER = new Set(("a an the this that these those it its it's i i'm im me my we our us you your they them their he she and or but so if of to for from in on at by with about as into is am are was be been will would can could should may might must do does did have has had " +
+  "want wants need needs like make makes making made build building create creating get use using used help helps let lets think know please maybe just very really more much many some any all every other also there here what which who how when " +
+  "something anything everything someone anyone everyone thing things stuff people student students user users campus college idea ideas project app apps application website websites site web platform tool tools system software product business startup start up club way ways " +
+  "good great nice cool best better new big useful helpful amazing awesome interesting fun unique innovative different easy simple hi hello hey test testing ok okay yes no nothing not don't dont ai tech technology digital online").split(" "));
 const readable = w => !/[a-z]/i.test(w) || (/[aeiouy]/i.test(w) || w.length < 5) && !/(.)\1\1|[bcdfghjklmnpqrstvwxz]{6}|asdf|sdfg|qwer|wert|zxcv|hjkl|jkl|dfgh/i.test(w) && w.length < 21;
 function judge(v) {
   const t = bare(v).replace(/[\u2018\u2019]/g, "'").replace(STUB, ""), words = (t.toLowerCase().match(/[\p{L}\p{M}\d']+/gu) || []).filter(w => /\p{L}/u.test(w)), ok = words.filter(readable), n = new Set(ok).size;
-  if (!n || ok.length < words.length * .4) return { n: 0, hit: [0, 0, 0, 0], pass: false, score: 0, level: 0, ask: QUESTION[0] };
-  const said = ok.join(" "), hit = CLUES.map(c => +(c[3].test(t) || c[3].test(said))), got = hit.reduce((a, b) => a + b), first = hit.indexOf(0);
-  // three readable words are plenty. The check only cheers people on: it never holds an idea back
-  const pass = got > 1 || n >= 3;
-  const level = !pass ? 0 : got === 4 ? 3 : got === 3 || n >= 14 ? 2 : 1;
-  let score = got * 3 + Math.min(4, Math.floor(n / 4)); score = [Math.min(4, score), Math.max(8, Math.min(10, score)), Math.max(12, Math.min(14, score)), 16][level];
-  return { n, hit, pass: !!pass, score, level, ask: first < 0 ? "" : QUESTION[pass ? hit.indexOf(0, 1) < 0 ? 0 : hit.indexOf(0, 1) : first] };
+  if (!n || ok.length < words.length * .4) return { n: 0, clear: false };
+  return { n, clear: n > 1 && ok.some(w => !FILLER.has(w)) };
 }
-const LEVELS = [["o_o", "ooh, go on"], ["^o^", "nice one"], ["^_^", "now we're talking"], [">_<", "cool and doable"]];
 $("#g-bar").innerHTML = Array.from({ length: 16 }, (_, i) => `<i style="--i:${i % 4}"></i>`).join("");
-let chips = "";
-function setChips(kind) {   // empty box: ways to start. Once there are words: optional extras
-  if (chips === kind) return; chips = kind; const box = $("#clues"); box.classList.toggle("starts", kind === "starts");
-  box.innerHTML = kind === "starts" ? STARTS.map(t => `<button type="button">${t.trim()}</button>`).join("") : CLUES.map(c => `<button type="button">${c[0].split(" ")[0]}<span class="wide">${c[0].slice(c[0].indexOf(" "))}</span></button>`).join("");
-}
-let was = 0, shown = "";
-const jolt = c => { const g = $("#game"); g.classList.remove("up", "no"); void g.offsetWidth; g.classList.add(c); };
+$("#clues").innerHTML = STARTS.map(t => `<button type="button">${t.trim()}</button>`).join("");
+let was = false, shown = "";
 function game() {
-  const v = $("#f-idea").value, g = judge(v), empty = !bare(v), [face, word] = empty ? ["._.", "type your idea"] : LEVELS[g.level];
-  $("#g-face").textContent = face; $$("#g-bar i").forEach((b, i) => b.classList.toggle("lit", i < g.score));
-  setChips(empty ? "starts" : "more"); if (!empty) $$("#clues button").forEach((b, i) => { b.classList.toggle("lit", !!g.hit[i]); b.setAttribute("aria-label", CLUES[i][0] + (g.hit[i] ? ", covered" : ", add this")); });
-  const next = $("#g-next"); next.textContent = empty ? "One line is enough. Stuck? Tap one to begin." : g.level === 3 ? "That covers everything. Send it!" : g.pass ? "That's enough to send. Want to add more? " + g.ask : g.n ? "Good start. A few more words?" : STUB.test(bare(v)) ? "Now finish the sentence." : "Try a few plain words.";
-  if (word !== shown) { shown = word; decode($("#g-level"), word); $("#g-said").textContent = empty ? "" : `Idea check: ${word}. ${next.textContent}`; }
-  if (g.level > was) { jolt("up"); const b = ff.cv.getBoundingClientRect(), r = $("#g-face").getBoundingClientRect(); if (!calm) ff.wave(r.left - b.left, r.top - b.top); }
-  was = g.level;
+  const v = $("#f-idea").value, g = judge(v), empty = !bare(v), stub = STUB.test(bare(v));
+  const [face, word, bar, next] = empty ? ["._.", "type your idea", 0, "One line is enough. Stuck? Tap one to begin."]
+    : g.clear ? ["^_^", "good to go", 16, "That's all we need. Send it!"]
+    : stub ? ["o_o", "go on", 4, "Now finish the sentence."]
+    : g.n ? ["o_o", "a bit vague", 6, "Add a few words about what it is. You can still send it."]
+    : ["o_o", "hmm", 0, "Try a few plain words."];
+  $("#g-face").textContent = face; $$("#g-bar i").forEach((b, i) => b.classList.toggle("lit", i < bar)); $("#g-next").textContent = next; $("#clues").hidden = !empty;
+  if (word !== shown) { shown = word; decode($("#g-level"), word); $("#g-said").textContent = empty ? "" : `Idea check: ${word}. ${next}`; }
+  if (g.clear && !was) { const b = $("#game"); b.classList.remove("up"); void b.offsetWidth; b.classList.add("up"); const c = ff.cv.getBoundingClientRect(), r = $("#g-face").getBoundingClientRect(); if (!calm) ff.wave(r.left - c.left, r.top - c.top); }
+  was = g.clear;
 }
 $("#clues").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return; const i = $$("#clues button").indexOf(b), a = $("#f-idea");
-  if (chips === "starts") a.value = a.value.replace(/\s*$/, m => a.value.trim() ? " " : "") + STARTS[i];
-  else if (!judge(a.value).hit[i]) { const t = a.value.replace(/\s+$/, "").replace(STUB, "").replace(/\s+$/, ""), k = KINDS.some(k => t === k[2].trim()); a.value = (t ? t + (k || /[.!?,:]$/.test(t) ? " " : ". ") : "") + CLUES[i][1]; }
+  const b = e.target.closest("button"); if (!b) return; const a = $("#f-idea");
+  a.value = (a.value.trim() ? a.value.trimEnd() + " " : "") + STARTS[$$("#clues button").indexOf(b)];
   a.dispatchEvent(new Event("input", { bubbles: true })); a.focus(); a.setSelectionRange(a.value.length, a.value.length);
 });
 const bmsid = v => { const m = v.toLowerCase().replace(/[\s._-]/g, "").match(/^(?:bms)?(\d{5})(?:@.*)?$/); return m ? "bms" + m[1] : v.trim(); };   // 25001, BMS 25001 and the institute email all work
@@ -963,7 +944,12 @@ for (const [q, names, what] of [[".wins", ["Dincharya", "Compass", "Clubs"], "Pr
 
 /* ---- closing date ---- */
 const day = d => Math.floor((d.getTime() + 19800000) / 864e5), left = day(CLOSES) - day(new Date());   // days in India time
-if (Date.now() > CLOSES) { form.hidden = true; $("#closed").hidden = false; $(".meter").hidden = true; }
+if (Date.now() > CLOSES) {
+  form.hidden = true; $("#closed").hidden = false; $(".meter").hidden = true;
+  $$('.nav>.btn, .acts .btn, .menu [href="#submit"], .key .btn').forEach(e => e.hidden = true); $$(".key").forEach(k => k.classList.add("shut"));
+  $(".you .sub").textContent = "Submissions are closed"; $(".kinds .wrap>.sub").textContent = "These are the kinds of ideas we look for.";
+  $(".side h2").textContent = "Submissions"; $(".side .sub").textContent = "Thank you to everyone who sent an idea.";
+}
 
 
 /* ---- Christmas snow: small pixel flakes behind the words. It switches itself off after SNOW_UNTIL ---- */
